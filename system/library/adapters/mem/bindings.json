@@ -1,0 +1,20 @@
+{
+  "cleanup": {
+    "module_id": "MEM",
+    "actions": [
+      "Runtime mount owner stops access and closes each owned adapter instance through the existing mount/adapter lifecycle. Volatile entries are released by close; no implicit persistent deletion."
+    ]
+  },
+  "releases": {
+    "mem_instance": {
+      "module_id": "MEM",
+      "resource_id": "mem_instance",
+      "managed_by": "runtime",
+      "adapter_method": "close"
+    }
+  },
+  "source_evidence": {
+    "implementation": "system/library/adapters/mem.py",
+    "direct_external_communication": "No external channel in the source; only in-process dictionary operations. Not system isolation proof."
+  }
+}

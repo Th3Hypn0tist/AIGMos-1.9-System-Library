@@ -1,0 +1,6 @@
+{
+  "label": "Review / create config.json",
+  "shortcut": "c",
+  "command": "setup.commit",
+  "order": 30
+}

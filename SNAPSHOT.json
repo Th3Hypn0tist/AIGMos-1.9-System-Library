@@ -1,0 +1,1738 @@
+{
+  "kind": "AIGMOS_SYSTEM_LIBRARY_BACKUP",
+  "source": {
+    "repository": "Th3Hypn0tist/AIGMos-1.9",
+    "branch": "coderunner",
+    "commit": "c19b23b990750a96cf912900cb412595d423bd2f"
+  },
+  "direction": "AIGMos -> backup",
+  "selection": [
+    "system/library/",
+    "library/setups/"
+  ],
+  "files": [
+    {
+      "path": "library/setups/menupanel/expose/dialog/order.json",
+      "mode": "100644",
+      "git_blob": "fd7f883413372598f15c6ce6c1f7424f8728e447",
+      "bytes": 104
+    },
+    {
+      "path": "library/setups/menupanel/expose/dialog/ports.json",
+      "mode": "100644",
+      "git_blob": "b7bcc80fe9e407f2a67c92ba2edd096cc0566979",
+      "bytes": 130
+    },
+    {
+      "path": "library/setups/menupanel/expose/menu/boot/order.json",
+      "mode": "100644",
+      "git_blob": "538f89bb7b77124a172f8e2e8aba6bd4f8ee0272",
+      "bytes": 119
+    },
+    {
+      "path": "library/setups/menupanel/expose/menu/boot/ports.json",
+      "mode": "100644",
+      "git_blob": "a5b148d3f4c2291999e99ae168878a999ef0a6d2",
+      "bytes": 100
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/commit.json",
+      "mode": "100644",
+      "git_blob": "d56c39b9a051fc410608e86164ec27937e1101e6",
+      "bytes": 180
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/event.json",
+      "mode": "100644",
+      "git_blob": "68e7dcf991fca77e57923dd10c8ace24375d67df",
+      "bytes": 128
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/group.json",
+      "mode": "100644",
+      "git_blob": "7cf89b392cb88420d19a9388ee9f2de4abe4205b",
+      "bytes": 84
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/instance_name.json",
+      "mode": "100644",
+      "git_blob": "503643e897bb496f07fb4f68d6d0ae22cddbeb11",
+      "bytes": 91
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/ip.json",
+      "mode": "100644",
+      "git_blob": "0b45c221603526727b1a8843f21355985353b3e5",
+      "bytes": 78
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/runner.json",
+      "mode": "100644",
+      "git_blob": "b9e4d3d0507539f45cc1845b6852f99f3a09d635",
+      "bytes": 130
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/setups_path.json",
+      "mode": "100644",
+      "git_blob": "a7b8a3935d299c54e302031f5426e9f2ffada320",
+      "bytes": 94
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/startup.json",
+      "mode": "100644",
+      "git_blob": "1c3d6b172b7cf56cca9de1f2a45c37f47df08a64",
+      "bytes": 120
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/state_path.json",
+      "mode": "100644",
+      "git_blob": "75fa0b0f8e4a27b95a63f12887c8139e9e0326fa",
+      "bytes": 92
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/system_library.json",
+      "mode": "100644",
+      "git_blob": "74cdfc7f37e48e271170cd71d4312d95bbbf3ec1",
+      "bytes": 175
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/dialog/tests.json",
+      "mode": "100644",
+      "git_blob": "9af2b5a8260b20ec24aeb315e2ee9c4019916eb6",
+      "bytes": 146
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/commit.json",
+      "mode": "100644",
+      "git_blob": "39659615df61f703218afd34d2ccc0a411d2cb25",
+      "bytes": 108
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/event.json",
+      "mode": "100644",
+      "git_blob": "0f2b0a97e1972189ac0c4adc7d86f0d4f5454832",
+      "bytes": 110
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/expose.json",
+      "mode": "100644",
+      "git_blob": "4bd578ab3e0b7ed3ec2a0fb8c0569077edd7343b",
+      "bytes": 92
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/group.json",
+      "mode": "100644",
+      "git_blob": "fbbaa66baa6b2ef2c67b2358155bc7493635d8b0",
+      "bytes": 103
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/instance_name.json",
+      "mode": "100644",
+      "git_blob": "3c01eb34546206d1ee46d5c54734f77719b225b9",
+      "bytes": 110
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/ip.json",
+      "mode": "100644",
+      "git_blob": "d5cd9fd768b499f8d3a802cd7fa5589986d74ca1",
+      "bytes": 97
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/runner.json",
+      "mode": "100644",
+      "git_blob": "bd89e4dbd3e744033312683d805ff298252501bb",
+      "bytes": 112
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/setups_path.json",
+      "mode": "100644",
+      "git_blob": "3d971a2957869b47f4d05aac5f8b5877e309dd8f",
+      "bytes": 113
+    },
+    {
+      "path": "library/setups/menupanel/onboarding/menu/setup/state_path.json",
+      "mode": "100644",
+      "git_blob": "89b5fde91599e2ddda17304404a1ea8829753dca",
+      "bytes": 111
+    },
+    {
+      "path": "system/library/WebLayoutMONO/.github/workflows/independent-libraries.yml",
+      "mode": "100644",
+      "git_blob": "da6e021fc8e7a2503837df9328340a0cc81249c0",
+      "bytes": 1829
+    },
+    {
+      "path": "system/library/WebLayoutMONO/README.md",
+      "mode": "100644",
+      "git_blob": "36680b0b701a4daa02fa14adb274b5557dc88193",
+      "bytes": 7774
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/.github/workflows/tests.yml",
+      "mode": "100644",
+      "git_blob": "3263379f282bc06bc989516951ddcf5681896c8c",
+      "bytes": 477
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/Contracts/00-framework-contract.json",
+      "mode": "100644",
+      "git_blob": "0ff28c6326076c31250adf31771becb7ba92862c",
+      "bytes": 1164
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/Contracts/01-core-domain-boundary.json",
+      "mode": "100644",
+      "git_blob": "ef22510283015b1fa61c87b8d392c9c818a0f4d5",
+      "bytes": 1014
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/Contracts/02-module-contract.json",
+      "mode": "100644",
+      "git_blob": "15b0f7c1a49915a17236a78095f0e2b49d696d38",
+      "bytes": 592
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/Contracts/03-acoustics-domain.json",
+      "mode": "100644",
+      "git_blob": "bd7de42b5bf718101e3c4f1b3253eda90a54cba5",
+      "bytes": 758
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/Contracts/04-reactive-interaction.json",
+      "mode": "100644",
+      "git_blob": "6c018916dc9325e187339ebeb0184516233efc88",
+      "bytes": 1482
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/Contracts/05-statistics-domain.json",
+      "mode": "100644",
+      "git_blob": "c14207946624899327b1670ec1eb532e5244ea03",
+      "bytes": 983
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/Contracts/manifest.json",
+      "mode": "100644",
+      "git_blob": "32e14b983389857e2dadf4155b0374cb284493c5",
+      "bytes": 317
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/LICENSE",
+      "mode": "100644",
+      "git_blob": "6c10e022370a1825f2621f1930a9b587882095d2",
+      "bytes": 3974
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/README.md",
+      "mode": "100644",
+      "git_blob": "374a71f018dd75488245c8805f635bc32a908e8b",
+      "bytes": 3073
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/UPSTREAM.md",
+      "mode": "100644",
+      "git_blob": "b7c74ca0f9f05d9a7e4a551cedeae4a92050d6f6",
+      "bytes": 405
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/benchmarks/benchmark.js",
+      "mode": "100644",
+      "git_blob": "b0e9483de02163b6718a26e24771ad396667f4ee",
+      "bytes": 7075
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/benchmarks/benchmark_webgl.js",
+      "mode": "100644",
+      "git_blob": "db27aa86274511b418395a16631afc453e58b63c",
+      "bytes": 10001
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/box_geometry.js",
+      "mode": "100644",
+      "git_blob": "18474a42276822c8e4367c3360a84e25b528ddb6",
+      "bytes": 1328
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/camera.js",
+      "mode": "100644",
+      "git_blob": "11b219b5e8d0348eb787601ba534ecc007797ea6",
+      "bytes": 1400
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/core.js",
+      "mode": "100644",
+      "git_blob": "60be26870d7ed76fd3a023c0e6360e1eb34097cf",
+      "bytes": 4195
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/geometry/constraint-geometry-solver.js",
+      "mode": "100644",
+      "git_blob": "6e10d0090985775c70909c129a3e8236d277ab81",
+      "bytes": 4153
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/geometry/extruded-volume.js",
+      "mode": "100644",
+      "git_blob": "18499542b6f8ba898816c73bb11f40d4fa84e7cf",
+      "bytes": 3199
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/geometry/image-reference-layer.js",
+      "mode": "100644",
+      "git_blob": "86000e7efc224cd2f02fd562bb6829ea17df32f6",
+      "bytes": 3539
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/geometry/measurement.js",
+      "mode": "100644",
+      "git_blob": "29a32347c368b54667012a6d8ac0bc4b494bc615",
+      "bytes": 2939
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/geometry/polygon-editor.js",
+      "mode": "100644",
+      "git_blob": "ce75692608d1d0c43ad229f44b78d72cb7a7bb7b",
+      "bytes": 6176
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/index.js",
+      "mode": "100644",
+      "git_blob": "b7efa0c370b20fbc36da0c0e3bac6793432bb32b",
+      "bytes": 3994
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/interaction/orbit-controls.js",
+      "mode": "100644",
+      "git_blob": "a97592430a5911f1eea2b7676bd638b994894ebb",
+      "bytes": 3162
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/interaction/plane-drag-controller.js",
+      "mode": "100644",
+      "git_blob": "fb20acd5afa3c9544e17ceeb2f3efc3078126e1d",
+      "bytes": 5020
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/interaction/transform-gizmo-controller.js",
+      "mode": "100644",
+      "git_blob": "d5160026d86e2fffc93d3020149cc7fc303e087d",
+      "bytes": 16292
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/math.js",
+      "mode": "100644",
+      "git_blob": "4a9bd9ff4a927b9d5f71df972c1bcc7bee797df8",
+      "bytes": 2400
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/anchors.js",
+      "mode": "100644",
+      "git_blob": "e4916065ada3a8b8fc543006691900f2ab0b9e8c",
+      "bytes": 824
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/event_item.js",
+      "mode": "100644",
+      "git_blob": "381f6046c2cb57ddbf8e0ec6997854fadde8ec6a",
+      "bytes": 484
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/events.js",
+      "mode": "100644",
+      "git_blob": "bf44715a06355b817f4516de4dc9fb6dc5c061c1",
+      "bytes": 697
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/highlight.js",
+      "mode": "100644",
+      "git_blob": "ce939fafabf1724f3da607553396019d5396fed5",
+      "bytes": 1260
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/links.js",
+      "mode": "100644",
+      "git_blob": "80f2d00acde0e43f8a9d6df740e538dbe612cb84",
+      "bytes": 1787
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/object.js",
+      "mode": "100644",
+      "git_blob": "fec3e926938f3f0b1c3f82d99159a328c874c579",
+      "bytes": 5024
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/primitives.js",
+      "mode": "100644",
+      "git_blob": "b43918f11abb63793d966d8607f9cead25240d5a",
+      "bytes": 2899
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/props.js",
+      "mode": "100644",
+      "git_blob": "5e82e47b19061a9e68927fdbc335d027df8733e9",
+      "bytes": 739
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/props_item.js",
+      "mode": "100644",
+      "git_blob": "e2775204cf5eab86bc01b8e18b4b71a3f7cddd88",
+      "bytes": 494
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/objects/pulse.js",
+      "mode": "100644",
+      "git_blob": "f8f3ca70d413f5483bdfb1a0f28e461e09ab6a5d",
+      "bytes": 741
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/render_store.js",
+      "mode": "100644",
+      "git_blob": "010ffc6ab3a14df80d181ea0b38ed2f9d7f91fad",
+      "bytes": 9264
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/renderer.js",
+      "mode": "100644",
+      "git_blob": "ef1b6e9d4bcf36ca3c8f3f56527a4b907b6ba9af",
+      "bytes": 1479
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/viewport.js",
+      "mode": "100644",
+      "git_blob": "c835c62716540c9d384901ee3af84592e3755762",
+      "bytes": 2863
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/webgl_batch_renderer.js",
+      "mode": "100644",
+      "git_blob": "04aeeac5babfa10b846504b472a0e0c25333bf76",
+      "bytes": 23280
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/core/webgl_image_renderer.js",
+      "mode": "100644",
+      "git_blob": "b73f141d2506448135deb107d7f94d0c9194c327",
+      "bytes": 8179
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/README.md",
+      "mode": "100644",
+      "git_blob": "5adaaaeff9c0e5038994b7aee5cdec0ce3ea3634",
+      "bytes": 398
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/field-view-range-coordinator.js",
+      "mode": "100644",
+      "git_blob": "53495772b4e9b6ce02561d1b285d88f350f2a035",
+      "bytes": 2921
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/frequency-range-controller.js",
+      "mode": "100644",
+      "git_blob": "801e28c1734b854f5ba76a95042be8bceb1405af",
+      "bytes": 2284
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/index.js",
+      "mode": "100644",
+      "git_blob": "a99455db7a398f433fc021176dc04af3c9fd64db",
+      "bytes": 563
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/orthogonal-field-slices.js",
+      "mode": "100644",
+      "git_blob": "9eca673cfe19f71292503fb369a1345f6a578d9a",
+      "bytes": 8622
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/sampled-field-plane.js",
+      "mode": "100644",
+      "git_blob": "02aa438bd947127ee48685976d2aac12504879bf",
+      "bytes": 3957
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/scalar-field-view.js",
+      "mode": "100644",
+      "git_blob": "47c77d9358132ae50cf9ab4e066f0db60c3a9a6e",
+      "bytes": 5963
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/spatial-sampling-policy.js",
+      "mode": "100644",
+      "git_blob": "a9f45f966253b64e2fd15adbac8768281518e01d",
+      "bytes": 3078
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/acoustics/speaker-node.js",
+      "mode": "100644",
+      "git_blob": "119652e1d2342f69cd67f589734d609d0e7af003",
+      "bytes": 4977
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/README.md",
+      "mode": "100644",
+      "git_blob": "6821aa409f2f17d7d53897cf5e1e4ffbe5cf6b4d",
+      "bytes": 1338
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/descriptive.js",
+      "mode": "100644",
+      "git_blob": "3817bb166c69487f53ec69b3fc4df4f0e63ffb83",
+      "bytes": 2263
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/dimension.js",
+      "mode": "100644",
+      "git_blob": "debd77b9617e0481af2ad8b649df54b03ba3f856",
+      "bytes": 2290
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/distribution.js",
+      "mode": "100644",
+      "git_blob": "6274b7f4e0c08ee7e1d6b42833e83440cd07e267",
+      "bytes": 607
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/index.js",
+      "mode": "100644",
+      "git_blob": "dc464c88412563ada99bac0af2f47636e18b8441",
+      "bytes": 594
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/metric-point-cloud.js",
+      "mode": "100644",
+      "git_blob": "62c50d95d640cc679f15ff61a286027bd92cb78a",
+      "bytes": 12255
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/metric-space.js",
+      "mode": "100644",
+      "git_blob": "3895557dc02161f1c6993e5758487aeaae757685",
+      "bytes": 3768
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/observation.js",
+      "mode": "100644",
+      "git_blob": "5eba9f333952aab09acfad409e5d75965bd74028",
+      "bytes": 1328
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/selection.js",
+      "mode": "100644",
+      "git_blob": "cc8b433f9f71689081c9c1bb3a0bea9de86fda6d",
+      "bytes": 1367
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/domains/statistics/visual-encoding.js",
+      "mode": "100644",
+      "git_blob": "80f7263f62f771d4ea96087acaa62f5a25186e5d",
+      "bytes": 2970
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/package.json",
+      "mode": "100644",
+      "git_blob": "b7533c48cc10385ab6ea4b6d3c64f3bfa2e3db11",
+      "bytes": 471
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/s3d.js",
+      "mode": "100644",
+      "git_blob": "d9ce570b9f29edb66ceb5a042ee05afb9ef65fa3",
+      "bytes": 240
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/boundaries.test.js",
+      "mode": "100644",
+      "git_blob": "10d7327c4d6f4f15d4c8a258aa3ab68edceb8f7f",
+      "bytes": 4936
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/box-geometry.test.js",
+      "mode": "100644",
+      "git_blob": "e1c0038dd30640ad9b641e1f7300fd6f1bb1d4b5",
+      "bytes": 4104
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/field-value-range.test.js",
+      "mode": "100644",
+      "git_blob": "f663248ed88e77b79a79afbf8cda3c2c2ad3a918",
+      "bytes": 6535
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/geometry-contracts.test.js",
+      "mode": "100644",
+      "git_blob": "61917ecf8bbbb8e2c56831cf7eafa1cb139a1edf",
+      "bytes": 2159
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/hidden-field-view.test.js",
+      "mode": "100644",
+      "git_blob": "fabaa8047cec52e4dbb1d1c3fd8f28b7e768b37f",
+      "bytes": 2243
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/image-reference-layer.test.js",
+      "mode": "100644",
+      "git_blob": "cd53ed384bb818079bbee1762dceeb281aafc401",
+      "bytes": 1320
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/orthogonal-field-slices.test.js",
+      "mode": "100644",
+      "git_blob": "df9fb2232b297c686e6f96120c2bb1f07db9028b",
+      "bytes": 1988
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/primitives.test.js",
+      "mode": "100644",
+      "git_blob": "eb49bb18413b0a639f9fdd2e94a913872a43fe28",
+      "bytes": 483
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/scalar-field-view-frequency-sampling.test.js",
+      "mode": "100644",
+      "git_blob": "55a02e179d091968560536dc91fa0a5b322f8090",
+      "bytes": 1652
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/scalar-field-view.test.js",
+      "mode": "100644",
+      "git_blob": "c9998fb3e6acf6c581c9bf940289f7c347488983",
+      "bytes": 1747
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/spatial-sampling-policy.test.js",
+      "mode": "100644",
+      "git_blob": "e3edce79f33077f013bacaef5e770e2e6b6af9be",
+      "bytes": 1595
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/speaker-node.test.js",
+      "mode": "100644",
+      "git_blob": "707e513f2da1c659ba7a0760746cd11963810f83",
+      "bytes": 1796
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/statistics-domain.test.js",
+      "mode": "100644",
+      "git_blob": "0ab00c6741719e9ab3972a2ffff74427a6dc70ee",
+      "bytes": 8056
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/transform-gizmo-controller.test.js",
+      "mode": "100644",
+      "git_blob": "190dc5c31263ff52f24d4ed0d4f561573a9e39d2",
+      "bytes": 6099
+    },
+    {
+      "path": "system/library/WebLayoutMONO/S3D/tests/webgl-box-layout.test.js",
+      "mode": "100644",
+      "git_blob": "491d11914d1fe63fbfdbf8ee4cee710ca5c34941",
+      "bytes": 1930
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/Contracts/00-style-contract.json",
+      "mode": "100644",
+      "git_blob": "63bea7202eea60e2c4de6ad1e01715f2e93f4b76",
+      "bytes": 713
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/Contracts/01-presentation-contract.json",
+      "mode": "100644",
+      "git_blob": "982530ef06abe070385438619754fca7b3e44c3f",
+      "bytes": 675
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/Contracts/02-theme-contract.json",
+      "mode": "100644",
+      "git_blob": "f021e872479e3af41b575f0ed657c981fb08e42b",
+      "bytes": 361
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/Contracts/03-token-contract.json",
+      "mode": "100644",
+      "git_blob": "3747c6ed4f3d0cabf9a473763eb477072b8a8a55",
+      "bytes": 407
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/Contracts/manifest.json",
+      "mode": "100644",
+      "git_blob": "e75e3f863d9cac73ebbfb412083c49888e41ca11",
+      "bytes": 244
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/README.md",
+      "mode": "100644",
+      "git_blob": "74a57bb98f02a7dbda0d947373c70f595e0eae8c",
+      "bytes": 873
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/UPSTREAM.md",
+      "mode": "100644",
+      "git_blob": "eb5f81c76a0fd304eb5a9065184bc3e0722048db",
+      "bytes": 199
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/style.css",
+      "mode": "100644",
+      "git_blob": "430070a6d99aeac8ea61d32d09a05ca87ed8e03a",
+      "bytes": 139
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/themes/dark.css",
+      "mode": "100644",
+      "git_blob": "07918dc0498bf9cc5c0fd0e96a31b0aa11111b20",
+      "bytes": 589
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/themes/light.css",
+      "mode": "100644",
+      "git_blob": "b2cbbb20b88081fb7c044ee6df54aa17458f1b7c",
+      "bytes": 583
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/tokens/base.css",
+      "mode": "100644",
+      "git_blob": "c1e3efbe542c602d8abd53b521f2e069f1dfd510",
+      "bytes": 612
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/webengine.css",
+      "mode": "100644",
+      "git_blob": "d6fd1f168f834acb46463f21ecf7e10e79d04f15",
+      "bytes": 1738
+    },
+    {
+      "path": "system/library/WebLayoutMONO/Style/webgui.css",
+      "mode": "100644",
+      "git_blob": "c1b0e6d1506043c64f9d5c14c02d2b8767facc34",
+      "bytes": 2104
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/.github/workflows/test.yml",
+      "mode": "100644",
+      "git_blob": "b1bfbbf5efbe77c692895ef94742fde1b1c1fd92",
+      "bytes": 319
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/00-engine-contract.json",
+      "mode": "100644",
+      "git_blob": "318a12938869e76500c9c07345e55011e293af70",
+      "bytes": 3498
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/01-domain-layout.json",
+      "mode": "100644",
+      "git_blob": "2b83a38c1680f07d25b2c70dfc2cbcf3a19be07c",
+      "bytes": 882
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/02-projector-contract.json",
+      "mode": "100644",
+      "git_blob": "29d5c0d596075c7a8ad95be2800d0310a26b8b51",
+      "bytes": 3007
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/03-renderer-contract.json",
+      "mode": "100644",
+      "git_blob": "b0da1d40774225ffe24e1b15bc3f1b35785c5307",
+      "bytes": 7149
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/04-content-contract.json",
+      "mode": "100644",
+      "git_blob": "5842658e11cc5279f013d2983c03e19e2cbd4739",
+      "bytes": 4717
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/05-access-contract.json",
+      "mode": "100644",
+      "git_blob": "f6e6615f7cc6066fec95c71c1a31402d713688c3",
+      "bytes": 1629
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/06-navigation-contract.json",
+      "mode": "100644",
+      "git_blob": "beb29a8cff0d5c6bd780404d9a6155ae0a58a2ac",
+      "bytes": 3129
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/07-actions-contract.json",
+      "mode": "100644",
+      "git_blob": "48588a600afc550ca4b52b111d5c5b6f63a5c784",
+      "bytes": 2625
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/08-site-tree-contract.json",
+      "mode": "100644",
+      "git_blob": "b1579d7881ae89e2ebded09ebb2b8a1efb2c4947",
+      "bytes": 2939
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/09-presentation-contract.json",
+      "mode": "100644",
+      "git_blob": "3f44cecd28d47d26b36758afd26c5ae2562ec74a",
+      "bytes": 3636
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/10-composition-contract.json",
+      "mode": "100644",
+      "git_blob": "8ac28b91e4ae440db16684e136293cc439f839cc",
+      "bytes": 5387
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/11-identity-context-contract.json",
+      "mode": "100644",
+      "git_blob": "4c76369290a4e983037a246de19938556a93f8da",
+      "bytes": 2997
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/12-accesscore-preflight-contract.json",
+      "mode": "100644",
+      "git_blob": "3980fce43e8197f5310ada055ae795108404c0b8",
+      "bytes": 3361
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/13-instance-root-contract.json",
+      "mode": "100644",
+      "git_blob": "b7e10831a42744905feb384cb0584e92a96a9970",
+      "bytes": 2264
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/14-dwh-consumer-contract.json",
+      "mode": "100644",
+      "git_blob": "c5a6d7422331cf2e9e9baf68c233e7224df4a869",
+      "bytes": 1483
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/15-metamodule-catalog-contract.json",
+      "mode": "100644",
+      "git_blob": "7283b9542de00a08f4257c620a340882c441f3a0",
+      "bytes": 904
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/Contracts/manifest.json",
+      "mode": "100644",
+      "git_blob": "64a5c52fcb91bb6559ef056361a9967385be0ded",
+      "bytes": 690
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/README.md",
+      "mode": "100644",
+      "git_blob": "7c4cd0d9c378f76be8bf55285ef3afb1ab7dd810",
+      "bytes": 11273
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/UPSTREAM.md",
+      "mode": "100644",
+      "git_blob": "022a36a40976c8f1e27fd4564a8bbf85aaae523f",
+      "bytes": 456
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/access.js",
+      "mode": "100644",
+      "git_blob": "1287979298d0904e48b430208c2f2f693767afb7",
+      "bytes": 5522
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/actions.js",
+      "mode": "100644",
+      "git_blob": "74aa76cda305ba2d18b07a2bcdefdd4501f12fbc",
+      "bytes": 5008
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/composition.js",
+      "mode": "100644",
+      "git_blob": "d2240237050b08585fab2e378aac76c84f23ce20",
+      "bytes": 16256
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/content.js",
+      "mode": "100644",
+      "git_blob": "b6e934b418b4225cb1127e021da25f1fb9aab056",
+      "bytes": 8534
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/dwh.js",
+      "mode": "100644",
+      "git_blob": "8c80e5e20f40ac87da8c8dfd3420db904ae2b7e0",
+      "bytes": 2875
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/identity.js",
+      "mode": "100644",
+      "git_blob": "9320f2898d45a240734798b3dd33acf4a6f47c0a",
+      "bytes": 5612
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/instance-root.js",
+      "mode": "100644",
+      "git_blob": "2f57af6fe239d1b5c77606aca7e784eb99617082",
+      "bytes": 2595
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/metamodule-catalog.js",
+      "mode": "100644",
+      "git_blob": "3e193a8162d27ba38eb6873052ba753ae786a22f",
+      "bytes": 4132
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/panel-layout.js",
+      "mode": "100644",
+      "git_blob": "c25f47b48fe0770d75f5a4dfd5710941bf67e4b9",
+      "bytes": 3917
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/projector-id.js",
+      "mode": "100644",
+      "git_blob": "4d4a767afa3215e9b3d530388948916cc3bee233",
+      "bytes": 731
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/projector-resolver.js",
+      "mode": "100644",
+      "git_blob": "6098129c4441ece2a0a7949b855bcd72c2aafab3",
+      "bytes": 4970
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/renderer.js",
+      "mode": "100644",
+      "git_blob": "abdfc1bd31524a8ce536d93b5221a6d18b5503f3",
+      "bytes": 12869
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/site-tree-projections.js",
+      "mode": "100644",
+      "git_blob": "6c428ec043d3f5e1539353318d0af9da820a047a",
+      "bytes": 2625
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/core/site-tree.js",
+      "mode": "100644",
+      "git_blob": "65736bb0aa2b5de64571349e92769cbf8c3dcf05",
+      "bytes": 4007
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/package.json",
+      "mode": "100644",
+      "git_blob": "8692b9ec244a4414ee4a93e597e31c6615058930",
+      "bytes": 175
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/access.test.js",
+      "mode": "100644",
+      "git_blob": "5030f75e74450633d1c1bb5efc3f9873601ae6dd",
+      "bytes": 9045
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/actions.test.js",
+      "mode": "100644",
+      "git_blob": "1be014fe22d057cc5aba9d9d42e29393bf4e5556",
+      "bytes": 4900
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/composition.test.js",
+      "mode": "100644",
+      "git_blob": "656564f8e8d9ad5701e205bc6c4c5bbc422a0593",
+      "bytes": 13605
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/content.test.js",
+      "mode": "100644",
+      "git_blob": "d5e1bb723ade53938c413430cdc3537a0b101d6c",
+      "bytes": 8766
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/dwh.test.js",
+      "mode": "100644",
+      "git_blob": "b06ec09d34151910bff0fe0efd9e7ec54efcf735",
+      "bytes": 2844
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/identity.test.js",
+      "mode": "100644",
+      "git_blob": "14e4bcb223f39fcd750a3ca93c3e42838f41fdef",
+      "bytes": 5382
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/instance-root.test.js",
+      "mode": "100644",
+      "git_blob": "e2ff0164d531407bb1b2a9578a7724104702ac34",
+      "bytes": 2448
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/metamodule-catalog.test.js",
+      "mode": "100644",
+      "git_blob": "5715fbbce84568f6a7a377e84063364bf64217f7",
+      "bytes": 2598
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/projector-id.test.js",
+      "mode": "100644",
+      "git_blob": "a3bdd6ef2ef504db5c24a1ce7d1bf49003a0ed02",
+      "bytes": 934
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/projector-resolver.test.js",
+      "mode": "100644",
+      "git_blob": "f804096bc81c4d645e9841e4cbc2250540fe2acd",
+      "bytes": 5606
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/renderer.test.js",
+      "mode": "100644",
+      "git_blob": "9dc2f5756eab5d506e337f9390b2adf6bd05cb6a",
+      "bytes": 11817
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/site-tree-projections.test.js",
+      "mode": "100644",
+      "git_blob": "c6d051dbb3c1c40b045cc2b9f488610f628a25ae",
+      "bytes": 4636
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/tests/site-tree.test.js",
+      "mode": "100644",
+      "git_blob": "607f90faa6a39ea73a65d7d01cb34c88bac0c905",
+      "bytes": 4557
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebEngine/webengine.js",
+      "mode": "100644",
+      "git_blob": "689aff014a5cd322e2725903ef8f96ae28ae0cf0",
+      "bytes": 4928
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/Contracts/00-framework-contract.json",
+      "mode": "100644",
+      "git_blob": "d0b8608a0e91c5d85acbc62506285db062db13c9",
+      "bytes": 685
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/Contracts/01-public-surface.json",
+      "mode": "100644",
+      "git_blob": "3100041a484968fee30179337a3427e416a4e439",
+      "bytes": 395
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/Contracts/02-theme-contract.json",
+      "mode": "100644",
+      "git_blob": "61f446b238c0ec52e5d5b2f16ba5fe7d3aae9571",
+      "bytes": 619
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/Contracts/manifest.json",
+      "mode": "100644",
+      "git_blob": "84b7b7635079d2b83f064a5ca1ec9f3c00bb2d3f",
+      "bytes": 212
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/README.md",
+      "mode": "100644",
+      "git_blob": "6904ad104857c13ed00ded3449f4fee3e93e14c0",
+      "bytes": 1023
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/UPSTREAM.md",
+      "mode": "100644",
+      "git_blob": "d0bc8a9ef6b303b3e8cfcf25f432660f99d71c79",
+      "bytes": 200
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/core/dom-structure.js",
+      "mode": "100644",
+      "git_blob": "53b63372e4a32ea96cb8e4e48e925d3d9f83fbef",
+      "bytes": 4101
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/core/theme.js",
+      "mode": "100644",
+      "git_blob": "174f5f812141fde108259262c2a11b570ddf01dd",
+      "bytes": 701
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/package.json",
+      "mode": "100644",
+      "git_blob": "709644a2851328dca63649d5e1c8acb5ae076dff",
+      "bytes": 200
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/tests/theme.test.js",
+      "mode": "100644",
+      "git_blob": "89c05f8abb4e0805ea7638753b59d89debb3fd97",
+      "bytes": 533
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/themes/README.md",
+      "mode": "100644",
+      "git_blob": "3163dbcdd49dc27462208230ea2ea23f7b63b20b",
+      "bytes": 250
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/themes/default.css",
+      "mode": "100644",
+      "git_blob": "a693c70975c4188b9c88585279a7b3b11a010d4e",
+      "bytes": 1553
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebGUI/webgui.js",
+      "mode": "100644",
+      "git_blob": "f0663bffc0bb6a59e65a88f93a67f6eb8fd273f7",
+      "bytes": 963
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/README.md",
+      "mode": "100644",
+      "git_blob": "77b3575d7c1b7a356f0605fd11cfcf86dc1f0197",
+      "bytes": 13062
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/UPSTREAM.md",
+      "mode": "100644",
+      "git_blob": "284e00f1aa69aef5410975f1780c8643d5fa87d4",
+      "bytes": 258
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/examples/demo.websvg.json",
+      "mode": "100644",
+      "git_blob": "18d7d3897abea65c5aa5262bdc7ab1837b4c1aef",
+      "bytes": 664
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/index.html",
+      "mode": "100644",
+      "git_blob": "6db745369c123a67c5912c6ad841ed46df5e895e",
+      "bytes": 731
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/input/.gitkeep",
+      "mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/input/index.php",
+      "mode": "100644",
+      "git_blob": "653c97c6d9383e0f4a8d10adeeba13b1a30e29f9",
+      "bytes": 1418
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/input/mmdemo.websvg.json",
+      "mode": "100644",
+      "git_blob": "92195af806593177df272c39c0bf329ad293ffca",
+      "bytes": 7973
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/input/mmdemo_process_timelines.svg",
+      "mode": "100644",
+      "git_blob": "2807c96adf27924f414295d43d253259eb7283b5",
+      "bytes": 46467
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/input/mmdemo_step_universal_matrix.svg",
+      "mode": "100644",
+      "git_blob": "824988bd554a098f1de65d1878de857126a837f5",
+      "bytes": 127014
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/package.json",
+      "mode": "100644",
+      "git_blob": "38e1340d0e5d98d9d48865eca98cd658f748984f",
+      "bytes": 144
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/schema/websvg-manifest.schema.json",
+      "mode": "100644",
+      "git_blob": "42e291dae4eaa31004072b7c7f49c5ec61372fdb",
+      "bytes": 7045
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/spec/svg-types.manifest.json",
+      "mode": "100644",
+      "git_blob": "ff7f914f6bc1e207b1ebc082c9729eea23fc5219",
+      "bytes": 17123
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/discovery.js",
+      "mode": "100644",
+      "git_blob": "5d0555a130acb306a27e12d1008460a586177e91",
+      "bytes": 2326
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/focus.js",
+      "mode": "100644",
+      "git_blob": "8cf90d74a49f405f6313154c4687720cb4750f8e",
+      "bytes": 6733
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/groups.js",
+      "mode": "100644",
+      "git_blob": "9a2f8e52da3218b3f6595e83a9fcececb733f4b9",
+      "bytes": 475
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/matrix-labels.js",
+      "mode": "100644",
+      "git_blob": "4f6da514cac25d3f2d5827d999c1e555bf1783c7",
+      "bytes": 4317
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/navigation.js",
+      "mode": "100644",
+      "git_blob": "eb4a516b7d61a93359fc613f0cf8975cd0a6bcfd",
+      "bytes": 5859
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/projection.js",
+      "mode": "100644",
+      "git_blob": "07a2ac393d044c93485bfebcdabc39bc20c33f6e",
+      "bytes": 5539
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/selection-visuals.js",
+      "mode": "100644",
+      "git_blob": "62ad5b625c687491c033e65e9692c868913909f0",
+      "bytes": 2277
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/viewer/viewport.js",
+      "mode": "100644",
+      "git_blob": "aa447543a4303d35c3c3befdfaff023f7ba7fa2b",
+      "bytes": 15683
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/src/websvg.js",
+      "mode": "100644",
+      "git_blob": "6139f9377012d57abacd14b66fbbf6c64db715db",
+      "bytes": 18584
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/styles.css",
+      "mode": "100644",
+      "git_blob": "2b4e5e0a17d6d951c69137e9130d337a73524486",
+      "bytes": 5906
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/tests/runtime.test.js",
+      "mode": "100644",
+      "git_blob": "3fe3843c817fa387562907bd000f1ad0cad4c060",
+      "bytes": 7515
+    },
+    {
+      "path": "system/library/WebLayoutMONO/WebSVG/viewer.js",
+      "mode": "100644",
+      "git_blob": "f9b5e18dcd7ceb790ceede2b3b4aed6c31626b26",
+      "bytes": 9821
+    },
+    {
+      "path": "system/library/WebLayoutMONO/assets/web-layout-architecture.svg",
+      "mode": "100644",
+      "git_blob": "467cae9d0ea2735b50308eeff8812434c5a9b3c0",
+      "bytes": 6954
+    },
+    {
+      "path": "system/library/adapters/ac_mac.py",
+      "mode": "100644",
+      "git_blob": "3555256d29d4045a614f82fead5abef1a92c2c80",
+      "bytes": 3683
+    },
+    {
+      "path": "system/library/adapters/compatible_sse.py",
+      "mode": "100644",
+      "git_blob": "3bf0df443c5c13c7559724b0df810ca6243a2d45",
+      "bytes": 4769
+    },
+    {
+      "path": "system/library/adapters/file.py",
+      "mode": "100644",
+      "git_blob": "96ef32d9d53796d34e272ee8dd43dea1067e66eb",
+      "bytes": 7114
+    },
+    {
+      "path": "system/library/adapters/file/bindings.json",
+      "mode": "100644",
+      "git_blob": "b5ad5c202bd277781427f65fe7cb9e57000c4aef",
+      "bytes": 706
+    },
+    {
+      "path": "system/library/adapters/file/module.json",
+      "mode": "100644",
+      "git_blob": "dceb24c80c83aa6efb4ae8f89d731a7ac83ad163",
+      "bytes": 5549
+    },
+    {
+      "path": "system/library/adapters/iam_http.py",
+      "mode": "100644",
+      "git_blob": "35e1edb2ca21e4e624ab31ddd5b031d077ca9758",
+      "bytes": 6817
+    },
+    {
+      "path": "system/library/adapters/lib.py",
+      "mode": "100644",
+      "git_blob": "cb966292a7b4e9ed1d3f2fe00f6319a6be8b958c",
+      "bytes": 9064
+    },
+    {
+      "path": "system/library/adapters/mem.py",
+      "mode": "100644",
+      "git_blob": "bb2283fbd20fc5aadc7b44bbc9c330738b327596",
+      "bytes": 4115
+    },
+    {
+      "path": "system/library/adapters/mem/bindings.json",
+      "mode": "100644",
+      "git_blob": "31d4ec6dfe8db1171231f0eb929e42b5c590b5ee",
+      "bytes": 669
+    },
+    {
+      "path": "system/library/adapters/mem/module.json",
+      "mode": "100644",
+      "git_blob": "b80c0c1bf6bd35a0d94bec86fc1cc3ccda89bdb1",
+      "bytes": 2361
+    },
+    {
+      "path": "system/library/adapters/ollama.py",
+      "mode": "100644",
+      "git_blob": "43e538970c1bf846c1244cce09221aa89cbe3412",
+      "bytes": 10640
+    },
+    {
+      "path": "system/library/adapters/openai_compatible.py",
+      "mode": "100644",
+      "git_blob": "2fdb4031fa8fb008fba1f4a340ca66270969824a",
+      "bytes": 26279
+    },
+    {
+      "path": "system/library/adapters/psql.py",
+      "mode": "100644",
+      "git_blob": "29003cfdfb59a97840cacc684c85291e15064f08",
+      "bytes": 10022
+    },
+    {
+      "path": "system/library/adapters/psql_cw.py",
+      "mode": "100644",
+      "git_blob": "8c577559f0d8a3319223faca68f4136def2d1850",
+      "bytes": 8541
+    },
+    {
+      "path": "system/library/adapters/sqlite.py",
+      "mode": "100644",
+      "git_blob": "df9956187f1992666cc0b783a120eb4675246a28",
+      "bytes": 7456
+    },
+    {
+      "path": "system/library/adapters/sqlite/bindings.json",
+      "mode": "100644",
+      "git_blob": "9c807892b7dddd86b4e8eb3e84d60b4500e8436c",
+      "bytes": 747
+    },
+    {
+      "path": "system/library/adapters/sqlite/module.json",
+      "mode": "100644",
+      "git_blob": "201fc61140e74e2c22b9ae65ca4e8af7006fa626",
+      "bytes": 6466
+    },
+    {
+      "path": "system/library/adapters/system1.py",
+      "mode": "100644",
+      "git_blob": "42acc6e5a44edec94c3757be0a753237bf172be0",
+      "bytes": 6911
+    },
+    {
+      "path": "system/library/commands/ac/grant.py",
+      "mode": "100644",
+      "git_blob": "4c1bbf89dd1ffd95d6bf28301962493edb0cfa91",
+      "bytes": 184
+    },
+    {
+      "path": "system/library/commands/ac/revoke.py",
+      "mode": "100644",
+      "git_blob": "c00ef2cd12bb7d7ffe24d369c1701869d07c3f6a",
+      "bytes": 186
+    },
+    {
+      "path": "system/library/commands/add.py",
+      "mode": "100644",
+      "git_blob": "7889c00e66ed50d78900d84c12d850b778a9d703",
+      "bytes": 2017
+    },
+    {
+      "path": "system/library/commands/basic.py",
+      "mode": "100644",
+      "git_blob": "48434948ff9e48843be5e8903953663365438967",
+      "bytes": 2891
+    },
+    {
+      "path": "system/library/commands/basic/bindings.json",
+      "mode": "100644",
+      "git_blob": "12e006813e74a675647dfd969c389fbca1b497f2",
+      "bytes": 4643
+    },
+    {
+      "path": "system/library/commands/basic/module.json",
+      "mode": "100644",
+      "git_blob": "43be03d457b008537934e15fed7e44e2cf7e71fa",
+      "bytes": 4125
+    },
+    {
+      "path": "system/library/commands/cw/__init__.py",
+      "mode": "100644",
+      "git_blob": "b43ba7cd9aaf33143764c643ceb0e46c720acfc5",
+      "bytes": 2727
+    },
+    {
+      "path": "system/library/commands/cw/apply.py",
+      "mode": "100644",
+      "git_blob": "dfbbf59db59c6deadbc75088036ff022e0502098",
+      "bytes": 199
+    },
+    {
+      "path": "system/library/commands/cw/entity.py",
+      "mode": "100644",
+      "git_blob": "79c51b2a565e07e44328b4b93e7001bcb4956564",
+      "bytes": 184
+    },
+    {
+      "path": "system/library/commands/cw/list.py",
+      "mode": "100644",
+      "git_blob": "8cb36986b64744fc5a66b44953ff4662e3daa648",
+      "bytes": 190
+    },
+    {
+      "path": "system/library/commands/cw/property.py",
+      "mode": "100644",
+      "git_blob": "0a7993a696051d3af7ed342bdbb72d023780236b",
+      "bytes": 195
+    },
+    {
+      "path": "system/library/commands/cw/revision.py",
+      "mode": "100644",
+      "git_blob": "a3a66e44db8497d0e28e1838e5c02ff58e03d341",
+      "bytes": 167
+    },
+    {
+      "path": "system/library/commands/delete.py",
+      "mode": "100644",
+      "git_blob": "cf9071e46e7a8bc2d2c23dce5cd84941e7f2dd30",
+      "bytes": 269
+    },
+    {
+      "path": "system/library/commands/dialog.py",
+      "mode": "100644",
+      "git_blob": "ad2164f6c12edec778f1094b88598addae286e97",
+      "bytes": 1005
+    },
+    {
+      "path": "system/library/commands/event/emit.py",
+      "mode": "100644",
+      "git_blob": "4997cad702f19ded24adb2af231954a3c4d260d8",
+      "bytes": 267
+    },
+    {
+      "path": "system/library/commands/expose/start.py",
+      "mode": "100644",
+      "git_blob": "4bc21237ad5c1e55fba766d5a25fe15f4a343cdc",
+      "bytes": 582
+    },
+    {
+      "path": "system/library/commands/expose/status.py",
+      "mode": "100644",
+      "git_blob": "288962667ef557809ea570018f0b8daca83ecea1",
+      "bytes": 361
+    },
+    {
+      "path": "system/library/commands/expose/stop.py",
+      "mode": "100644",
+      "git_blob": "da6a1c4b958d143c6a0445177712a53c18746041",
+      "bytes": 228
+    },
+    {
+      "path": "system/library/commands/expose_control.py",
+      "mode": "100644",
+      "git_blob": "3a9585a7851a64f1b4bae742ad843c798ebc949e",
+      "bytes": 739
+    },
+    {
+      "path": "system/library/commands/expose_control/bindings.json",
+      "mode": "100644",
+      "git_blob": "4c4a9b6f73d7b116584ff1adda13965894cf039f",
+      "bytes": 1901
+    },
+    {
+      "path": "system/library/commands/expose_control/module.json",
+      "mode": "100644",
+      "git_blob": "2a4aa63f4163f47ab083abbc7dfe78896ee9c9fb",
+      "bytes": 2097
+    },
+    {
+      "path": "system/library/commands/get.py",
+      "mode": "100644",
+      "git_blob": "b969d51ecbb8035e9fb53b44048f17866a3f1eb3",
+      "bytes": 567
+    },
+    {
+      "path": "system/library/commands/help.py",
+      "mode": "100644",
+      "git_blob": "d2fc54afe581a4dcd04aa496b8aa79ebebf0a0e4",
+      "bytes": 2296
+    },
+    {
+      "path": "system/library/commands/help/bindings.json",
+      "mode": "100644",
+      "git_blob": "ce3b89def701a488b599371d9aef3d280c748e21",
+      "bytes": 1235
+    },
+    {
+      "path": "system/library/commands/help/module.json",
+      "mode": "100644",
+      "git_blob": "417b08722bd69e2fe207813bbc305f87df7f15b8",
+      "bytes": 1810
+    },
+    {
+      "path": "system/library/commands/iam/memberships/set.py",
+      "mode": "100644",
+      "git_blob": "67b2324b7c052a09dea046d43791fb6f88d3efeb",
+      "bytes": 779
+    },
+    {
+      "path": "system/library/commands/import/bindings.json",
+      "mode": "100644",
+      "git_blob": "a67ce81b25eea395243ef179e6a4a8b44cd4c141",
+      "bytes": 980
+    },
+    {
+      "path": "system/library/commands/import/code.py",
+      "mode": "100644",
+      "git_blob": "5835e030f4109f1cbba2ce18e4566d9c96ab3fa0",
+      "bytes": 5882
+    },
+    {
+      "path": "system/library/commands/import/module.json",
+      "mode": "100644",
+      "git_blob": "3896a96f15667ac1b156e664d2a8ef7587ee6ac9",
+      "bytes": 2480
+    },
+    {
+      "path": "system/library/commands/ls.py",
+      "mode": "100644",
+      "git_blob": "d299f1c5c9461c6e4fe7daaa115a38b7234bfdf8",
+      "bytes": 495
+    },
+    {
+      "path": "system/library/commands/run/flush.py",
+      "mode": "100644",
+      "git_blob": "2c4fcb2f238d50c163e7f54623817a5f4ee9206e",
+      "bytes": 278
+    },
+    {
+      "path": "system/library/commands/run/start.py",
+      "mode": "100644",
+      "git_blob": "1d37270889ddaa7f8db620767681daa10ad9df5c",
+      "bytes": 267
+    },
+    {
+      "path": "system/library/commands/run/stop.py",
+      "mode": "100644",
+      "git_blob": "3c0bc82dba36bc5d92ee884533fd8cc41701bc31",
+      "bytes": 265
+    },
+    {
+      "path": "system/library/commands/security.py",
+      "mode": "100644",
+      "git_blob": "efacf6f1c8e99b7ed093779f5eff832317da69d4",
+      "bytes": 2634
+    },
+    {
+      "path": "system/library/commands/set.py",
+      "mode": "100644",
+      "git_blob": "23b90827300aaf549f0aaf344243aca6c12219d2",
+      "bytes": 1399
+    },
+    {
+      "path": "system/library/commands/setup/commit.py",
+      "mode": "100644",
+      "git_blob": "320cb7a59d8d5bf175eaec77abc59591b4908d9b",
+      "bytes": 2000
+    },
+    {
+      "path": "system/library/commands/setup/configure.py",
+      "mode": "100644",
+      "git_blob": "600912a8d739e8d5da764f51f3e7adf169b98a0b",
+      "bytes": 1115
+    },
+    {
+      "path": "system/library/commands/setup/expose/open.py",
+      "mode": "100644",
+      "git_blob": "f2a6007f8c19cb738de12e4234e9eeaddf2df8e0",
+      "bytes": 407
+    },
+    {
+      "path": "system/library/commands/setup/expose/order.py",
+      "mode": "100644",
+      "git_blob": "cc62bc182bdb45c60df2bf7ed088d15b0f267150",
+      "bytes": 1931
+    },
+    {
+      "path": "system/library/commands/setup/expose/ports.py",
+      "mode": "100644",
+      "git_blob": "6ee818669a326f393261b111e69d7169f4206e88",
+      "bytes": 649
+    },
+    {
+      "path": "system/library/commands/setup/test.py",
+      "mode": "100644",
+      "git_blob": "abd95996db9bf64955ee10970a71c247e5b5ea84",
+      "bytes": 1268
+    },
+    {
+      "path": "system/library/commands/state/eq.py",
+      "mode": "100644",
+      "git_blob": "b636875c7ac0eb0ff3e6ee8d189c874fd0b558f5",
+      "bytes": 578
+    },
+    {
+      "path": "system/library/commands/test.py",
+      "mode": "100644",
+      "git_blob": "df42a8ce6968ade5805f9cfd7964f9d6ae8009e6",
+      "bytes": 3297
+    },
+    {
+      "path": "system/library/commands/test/bindings.json",
+      "mode": "100644",
+      "git_blob": "ced3497ad6ebe75446f989a20b80b11db51d6466",
+      "bytes": 1036
+    },
+    {
+      "path": "system/library/commands/test/module.json",
+      "mode": "100644",
+      "git_blob": "36e73a1d10c0f97b44de396e32b495f5e4b8288e",
+      "bytes": 1801
+    },
+    {
+      "path": "system/library/expose/rest.py",
+      "mode": "100644",
+      "git_blob": "039839d21e094477d47b5e1bc9a02cdcaf6cf687",
+      "bytes": 8773
+    },
+    {
+      "path": "system/library/expose/rest_http_cp.py",
+      "mode": "100644",
+      "git_blob": "3496e0c6043289104881d47114fb8721f8ca3505",
+      "bytes": 9469
+    },
+    {
+      "path": "system/library/expose/static_html.py",
+      "mode": "100644",
+      "git_blob": "d9a608063e47db115ebdcb1bd99f268dd898ac1a",
+      "bytes": 9413
+    },
+    {
+      "path": "system/library/expose/webengine.py",
+      "mode": "100644",
+      "git_blob": "65afa5fa64f03f146f686dd210094525bd68c415",
+      "bytes": 7809
+    },
+    {
+      "path": "system/library/foundation_cp.py",
+      "mode": "100644",
+      "git_blob": "2ddab1538dda37363e6b8a0aa2bba85b4d7f4fcd",
+      "bytes": 6233
+    },
+    {
+      "path": "system/library/manifest.json",
+      "mode": "100644",
+      "git_blob": "6b746125ef9606237b42f5bbc88b7d20d3d8175e",
+      "bytes": 12335
+    },
+    {
+      "path": "system/library/panels/menupanel.py",
+      "mode": "100644",
+      "git_blob": "abb59a794708d2c3b357b9936eceb8571b912e25",
+      "bytes": 5815
+    },
+    {
+      "path": "system/library/roles/coderunner_architect.role",
+      "mode": "100644",
+      "git_blob": "a60c18d706aacaeee3a9bb1878c0440c9b7737e9",
+      "bytes": 546
+    },
+    {
+      "path": "system/library/roles/coderunner_implementation.role",
+      "mode": "100644",
+      "git_blob": "00affd4a108491b68a4a0d2ae99809ded7ad2eef",
+      "bytes": 515
+    },
+    {
+      "path": "system/library/roles/coderunner_plan.role",
+      "mode": "100644",
+      "git_blob": "a7c258b0d89be2c295c76b027d10e479e3db0f3d",
+      "bytes": 486
+    },
+    {
+      "path": "system/library/roles/coderunner_review.role",
+      "mode": "100644",
+      "git_blob": "99d2bb9d623bf15d7dbce27e690cfc1f3e3992ac",
+      "bytes": 526
+    },
+    {
+      "path": "system/library/roles/coderunner_role.role",
+      "mode": "100644",
+      "git_blob": "4f74ca824e756e870f3acd722b45491e2666d990",
+      "bytes": 463
+    },
+    {
+      "path": "system/library/roles/coderunner_routine.role",
+      "mode": "100644",
+      "git_blob": "2ccfb59ec1a1c0f3bb10f329371d0ff6e9f4ae54",
+      "bytes": 531
+    },
+    {
+      "path": "system/library/roles/coderunner_tool.role",
+      "mode": "100644",
+      "git_blob": "76b60a1c4459e85af89a9d5b7ce00419e683e295",
+      "bytes": 508
+    },
+    {
+      "path": "system/library/roles/evidence_review.role",
+      "mode": "100644",
+      "git_blob": "7dcb313b4eb7329f6ce5326b7b409a4821976ce1",
+      "bytes": 1321
+    },
+    {
+      "path": "system/library/routines/coderunner.json",
+      "mode": "100644",
+      "git_blob": "9b986becfe4dbcac6281fdc8c8507cb10d9d9051",
+      "bytes": 1290
+    },
+    {
+      "path": "system/library/security/composition.py",
+      "mode": "100644",
+      "git_blob": "25aa7be09b6971cfaa92d68aa8bdf16ca4a674ce",
+      "bytes": 5249
+    },
+    {
+      "path": "system/library/tool_dispatch.py",
+      "mode": "100644",
+      "git_blob": "f380b274086747ef10c9dfbc3fc75909522ac85f",
+      "bytes": 4333
+    },
+    {
+      "path": "system/library/views/cs/view.tmpl",
+      "mode": "100644",
+      "git_blob": "76414d5caddf907131217d6fafc2602cca804b98",
+      "bytes": 234
+    },
+    {
+      "path": "system/library/views/expose/view.tmpl",
+      "mode": "100644",
+      "git_blob": "c44acf43271528548dad9036e17e4c68f5973dfa",
+      "bytes": 118
+    },
+    {
+      "path": "system/library/views/onboarding/view.tmpl",
+      "mode": "100644",
+      "git_blob": "87469aefd7620538d3fcb591fb8d50473e9f34b5",
+      "bytes": 139
+    }
+  ],
+  "notes": "Original file paths and licenses preserved. No runtime configuration, databases, credentials or binaries."
+}

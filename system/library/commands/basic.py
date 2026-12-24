@@ -1,0 +1,57 @@
+# deps: ["HC.CS"]
+# libs: ["ERROR"]
+# target: MP
+"""Transitional trusted composition of selected concrete basic commands.
+
+This file is not an executable command. Only explicitly imported and
+registered source files enter the exact CS registry. No source scanning,
+callback loading or permission from path existence.
+"""
+from system.hc.cs.parser import parse_arguments
+from system.library.commands.get import bind as bind_get
+from system.library.commands.set import bind as bind_set
+from system.library.commands.add import bind as bind_add
+from system.library.commands.delete import bind as bind_delete
+from system.library.commands.ls import bind as bind_ls
+from system.library.commands.state.eq import bind as bind_state_eq
+from system.library.commands.run.start import bind as bind_run_start
+from system.library.commands.run.stop import bind as bind_run_stop
+from system.library.commands.run.flush import bind as bind_run_flush
+from system.library.commands.event.emit import bind as bind_event_emit
+
+
+def register(registry, errors, state, ter, expose, expressions=None):
+    def fail():
+        errors.fail("CS_ARGUMENT", "Invalid command arguments", "CS.BASIC")
+
+    def one(raw):
+        try:
+            parts = parse_arguments(raw, exact=1)
+        except ValueError:
+            fail()
+        if not parts[0]:
+            fail()
+        return parts[0]
+
+    registry.register_source("/system/library/commands/get.py",
+                             bind_get(errors, state, one, expressions), effect="read")
+    registry.register_source("/system/library/commands/set.py",
+                             bind_set(errors, state, fail), effect="write")
+    registry.register_source("/system/library/commands/add.py",
+                             bind_add(errors, state, fail), effect="write")
+    registry.register_source("/system/library/commands/delete.py",
+                             bind_delete(state, one), effect="write")
+    registry.register_source("/system/library/commands/ls.py",
+                             bind_ls(errors, state, expose, one), effect="unclassified")
+    registry.register_source("/system/library/commands/state/eq.py",
+                             bind_state_eq(state, fail), effect="compute")
+    if ter is not None:
+        registry.register_source("/system/library/commands/run/start.py",
+                                 bind_run_start(ter, one), effect="control")
+        registry.register_source("/system/library/commands/run/stop.py",
+                                 bind_run_stop(ter, one), effect="control")
+        registry.register_source("/system/library/commands/run/flush.py",
+                                 bind_run_flush(ter, one), effect="control")
+        registry.register_source("/system/library/commands/event/emit.py",
+                                 bind_event_emit(ter, one), effect="control")
+    return ("get", "ls", "state.eq")
