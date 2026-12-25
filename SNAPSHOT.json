@@ -3,7 +3,7 @@
   "source": {
     "repository": "Th3Hypn0tist/AIGMos-1.9",
     "branch": "coderunner",
-    "commit": "f2ab3875867d061609a4c2a0876cc84e317c0d82"
+    "commit": "a4ea210ee217fd190d74e2cecaaa3d25a237c11c"
   },
   "direction": "AIGMos -> backup",
   "selection": [
@@ -1556,8 +1556,8 @@
     {
       "path": "system/library/commands/setup/commit.py",
       "mode": "100644",
-      "git_blob": "320cb7a59d8d5bf175eaec77abc59591b4908d9b",
-      "bytes": 2000
+      "git_blob": "95bf707da627c922e90b6d8455deb469977bf61e",
+      "bytes": 2128
     },
     {
       "path": "system/library/commands/setup/configure.py",
@@ -1652,14 +1652,26 @@
     {
       "path": "system/library/manifest.json",
       "mode": "100644",
-      "git_blob": "8de3e34852407f6902f970174d72d403ed36936f",
-      "bytes": 12433
+      "git_blob": "54cc79d4baf1897e202572354ad2b64631bfad13",
+      "bytes": 12500
     },
     {
       "path": "system/library/panels/menupanel.py",
       "mode": "100644",
       "git_blob": "abb59a794708d2c3b357b9936eceb8571b912e25",
       "bytes": 5815
+    },
+    {
+      "path": "system/library/prompts/coder_prompt.json",
+      "mode": "100644",
+      "git_blob": "5b79386e45ec1ddc512bb6c8a97a965aaaa4be18",
+      "bytes": 217
+    },
+    {
+      "path": "system/library/prompts/coder_routine.json",
+      "mode": "100644",
+      "git_blob": "1f3dd8ec578d26e6f7f9e22bdb64ee902faa8f40",
+      "bytes": 226
     },
     {
       "path": "system/library/roles/coderunner_architect.role",
