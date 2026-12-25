@@ -3,7 +3,7 @@
   "source": {
     "repository": "Th3Hypn0tist/AIGMos-1.9",
     "branch": "coderunner",
-    "commit": "adeea6b6f38f6267cdf4a75c76215c37e62471cd"
+    "commit": "bbc9facf32bed6678dc38361145d20f698450b58"
   },
   "direction": "AIGMos -> backup",
   "selection": [
@@ -1358,20 +1358,20 @@
     {
       "path": "system/library/commands/basic.py",
       "mode": "100644",
-      "git_blob": "01d27e89be55e3e8da74bb7aff65680691a1b7ea",
-      "bytes": 3138
+      "git_blob": "27443ac4f8edce0f4fdb18e16991f377b87d70e4",
+      "bytes": 3363
     },
     {
       "path": "system/library/commands/basic/bindings.json",
       "mode": "100644",
-      "git_blob": "4cc45204d1a7ee9f1347f42e38b9bf8ea26e5089",
-      "bytes": 5130
+      "git_blob": "20d9fda39a1b31b6ffedd398f7d18ab6b7c2c9c5",
+      "bytes": 5581
     },
     {
       "path": "system/library/commands/basic/module.json",
       "mode": "100644",
-      "git_blob": "897df266c48354cf4e4f9eaf5f0fb22105f9924f",
-      "bytes": 4493
+      "git_blob": "473d4aafac985620338b3bfc2cb10153dcf66c2e",
+      "bytes": 4830
     },
     {
       "path": "system/library/commands/cw/__init__.py",
@@ -1590,6 +1590,12 @@
       "bytes": 1268
     },
     {
+      "path": "system/library/commands/state/copy.py",
+      "mode": "100644",
+      "git_blob": "4810d0698fe4cd1a304c294c7e28f0614763c549",
+      "bytes": 613
+    },
+    {
       "path": "system/library/commands/state/eq.py",
       "mode": "100644",
       "git_blob": "b636875c7ac0eb0ff3e6ee8d189c874fd0b558f5",
@@ -1646,8 +1652,8 @@
     {
       "path": "system/library/manifest.json",
       "mode": "100644",
-      "git_blob": "7bd870a14609584e875d9d1efb6dca1fbfe04a9d",
-      "bytes": 12367
+      "git_blob": "e762d22a03428a5337700352a1676664a48116f4",
+      "bytes": 12397
     },
     {
       "path": "system/library/panels/menupanel.py",
@@ -1706,8 +1712,8 @@
     {
       "path": "system/library/routines/coderunner.json",
       "mode": "100644",
-      "git_blob": "1f691d49cfa629abf1a40f6c63a31e1ce5c41e37",
-      "bytes": 1470
+      "git_blob": "082b21c852b96524e3492bfdeb4422a89f8a3526",
+      "bytes": 1698
     },
     {
       "path": "system/library/security/composition.py",
