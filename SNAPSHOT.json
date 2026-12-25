@@ -3,7 +3,7 @@
   "source": {
     "repository": "Th3Hypn0tist/AIGMos-1.9",
     "branch": "coderunner",
-    "commit": "54ed0855ca11120dd560c56c0d06165f3a7dd979"
+    "commit": "f2ab3875867d061609a4c2a0876cc84e317c0d82"
   },
   "direction": "AIGMos -> backup",
   "selection": [
@@ -1268,8 +1268,8 @@
     {
       "path": "system/library/adapters/lib.py",
       "mode": "100644",
-      "git_blob": "cb966292a7b4e9ed1d3f2fe00f6319a6be8b958c",
-      "bytes": 9064
+      "git_blob": "088a812b895a664f6801223364d1bc7eb4b559cd",
+      "bytes": 9586
     },
     {
       "path": "system/library/adapters/mem.py",
@@ -1292,8 +1292,8 @@
     {
       "path": "system/library/adapters/ollama.py",
       "mode": "100644",
-      "git_blob": "43e538970c1bf846c1244cce09221aa89cbe3412",
-      "bytes": 10640
+      "git_blob": "7dccf713a4e143ebf6be08f196964dcdb94fb8e1",
+      "bytes": 13447
     },
     {
       "path": "system/library/adapters/openai_compatible.py",
@@ -1652,8 +1652,8 @@
     {
       "path": "system/library/manifest.json",
       "mode": "100644",
-      "git_blob": "e762d22a03428a5337700352a1676664a48116f4",
-      "bytes": 12397
+      "git_blob": "8de3e34852407f6902f970174d72d403ed36936f",
+      "bytes": 12433
     },
     {
       "path": "system/library/panels/menupanel.py",
@@ -1666,6 +1666,12 @@
       "mode": "100644",
       "git_blob": "a60c18d706aacaeee3a9bb1878c0440c9b7737e9",
       "bytes": 546
+    },
+    {
+      "path": "system/library/roles/coderunner_editor.role",
+      "mode": "100644",
+      "git_blob": "9573a6d58efbe90a0d79ccae069467c2de3e1e78",
+      "bytes": 524
     },
     {
       "path": "system/library/roles/coderunner_implementation.role",
@@ -1712,8 +1718,8 @@
     {
       "path": "system/library/routines/coderunner.json",
       "mode": "100644",
-      "git_blob": "d065a260929cc21b70e904429bf287a711d647cc",
-      "bytes": 1285
+      "git_blob": "8a44bb159db709cb3d05a652dc8512e5340eb060",
+      "bytes": 1875
     },
     {
       "path": "system/library/security/composition.py",
