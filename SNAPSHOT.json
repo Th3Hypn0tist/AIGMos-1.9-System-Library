@@ -3,7 +3,7 @@
   "source": {
     "repository": "Th3Hypn0tist/AIGMos-1.9",
     "branch": "coderunner",
-    "commit": "c19b23b990750a96cf912900cb412595d423bd2f"
+    "commit": "c3266a1c2d3753912348424e4ec2d045c1f5348c"
   },
   "direction": "AIGMos -> backup",
   "selection": [
@@ -1358,20 +1358,20 @@
     {
       "path": "system/library/commands/basic.py",
       "mode": "100644",
-      "git_blob": "48434948ff9e48843be5e8903953663365438967",
-      "bytes": 2891
+      "git_blob": "01d27e89be55e3e8da74bb7aff65680691a1b7ea",
+      "bytes": 3138
     },
     {
       "path": "system/library/commands/basic/bindings.json",
       "mode": "100644",
-      "git_blob": "12e006813e74a675647dfd969c389fbca1b497f2",
-      "bytes": 4643
+      "git_blob": "4cc45204d1a7ee9f1347f42e38b9bf8ea26e5089",
+      "bytes": 5130
     },
     {
       "path": "system/library/commands/basic/module.json",
       "mode": "100644",
-      "git_blob": "43be03d457b008537934e15fed7e44e2cf7e71fa",
-      "bytes": 4125
+      "git_blob": "897df266c48354cf4e4f9eaf5f0fb22105f9924f",
+      "bytes": 4493
     },
     {
       "path": "system/library/commands/cw/__init__.py",
@@ -1536,6 +1536,12 @@
       "bytes": 265
     },
     {
+      "path": "system/library/commands/run/validate.py",
+      "mode": "100644",
+      "git_blob": "899fcf1aaf798580f12f938e82f4ef651d128958",
+      "bytes": 488
+    },
+    {
       "path": "system/library/commands/security.py",
       "mode": "100644",
       "git_blob": "efacf6f1c8e99b7ed093779f5eff832317da69d4",
@@ -1640,8 +1646,8 @@
     {
       "path": "system/library/manifest.json",
       "mode": "100644",
-      "git_blob": "6b746125ef9606237b42f5bbc88b7d20d3d8175e",
-      "bytes": 12335
+      "git_blob": "7bd870a14609584e875d9d1efb6dca1fbfe04a9d",
+      "bytes": 12367
     },
     {
       "path": "system/library/panels/menupanel.py",
