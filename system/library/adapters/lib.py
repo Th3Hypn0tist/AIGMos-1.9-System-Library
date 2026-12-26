@@ -41,11 +41,14 @@ def _parts(key):
 
 
 class LibraryAdapter:
-    def __init__(self, directory, mode, value_type=None):
+    def __init__(self, directory, mode, value_type=None, suffix=".json"):
         if mode not in ("R", "RW"):
             raise ValueError("Invalid library mode")
         if value_type not in (None, "text"):
             raise ValueError("Invalid selected library value type")
+        if suffix not in (".json", ".role") or suffix == ".role" and mode != "R":
+            raise ValueError("Invalid selected library suffix")
+        self._suffix = suffix
         self._value_type = value_type
         self._mode = mode
         self._fd = os.open(directory, _DIR)
@@ -59,7 +62,7 @@ class LibraryAdapter:
                 if not _SEGMENT.fullmatch(part):
                     raise ValueError("Invalid directory segment")
                 try:
-                    os.stat(part + ".json", dir_fd=fd, follow_symlinks=False)
+                    os.stat(part + self._suffix, dir_fd=fd, follow_symlinks=False)
                 except FileNotFoundError:
                     pass
                 else:
@@ -78,19 +81,22 @@ class LibraryAdapter:
             os.close(fd)
             raise
 
-    def _load(self, fd, name):
-        if name.endswith(".json"):
+    def _check_collision(self, fd, name):
+        if name.endswith(self._suffix):
             try:
-                collision=os.stat(name[:-5],dir_fd=fd,follow_symlinks=False)
+                collision = os.stat(name[:-len(self._suffix)], dir_fd=fd, follow_symlinks=False)
             except FileNotFoundError:
-                pass
-            else:
-                if stat.S_ISDIR(collision.st_mode): raise ValueError("Library file/directory collision")
+                return
+            if stat.S_ISDIR(collision.st_mode):
+                raise ValueError("Library file/directory collision")
+
+    def _load(self, fd, name):
         try:
             child = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
         except FileNotFoundError:
             return False, None
         try:
+            self._check_collision(fd, name)
             info = os.fstat(child)
             if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > _LIMIT:
                 raise ValueError("Unsafe library document")
@@ -119,7 +125,7 @@ class LibraryAdapter:
         except FileNotFoundError:
             return False, None
         try:
-            found, value = self._load(fd, doc + ".json")
+            found, value = self._load(fd, doc + self._suffix)
             present, result = self._member(value, members) if found else (False, None)
             if present and self._value_type == "text" and type(result) is not str:
                 raise ValueError("Text library requires a string")
@@ -147,6 +153,7 @@ class LibraryAdapter:
                 stream.write(raw)
                 stream.flush()
                 os.fsync(stream.fileno())
+            self._check_collision(fd, name)
             self._load(fd, name)
             os.replace(temp, name, src_dir_fd=fd, dst_dir_fd=fd)
             os.fsync(fd)
@@ -167,7 +174,7 @@ class LibraryAdapter:
         dirs, doc, members = _parts(key)
         fd = self._directory(dirs, create=True)
         try:
-            found, previous = self._load(fd, doc + ".json")
+            found, previous = self._load(fd, doc + self._suffix)
             if members:
                 tree = previous if found else {}
                 parent = tree
@@ -179,7 +186,7 @@ class LibraryAdapter:
                     raise ValueError("Library member is not an object")
                 parent[members[-1]] = value
                 value = tree
-            self._write(fd, doc + ".json", value)
+            self._write(fd, doc + self._suffix, value)
         finally:
             os.close(fd)
 
@@ -191,16 +198,16 @@ class LibraryAdapter:
         except FileNotFoundError:
             return
         try:
-            found, previous = self._load(fd, doc + ".json")
+            found, previous = self._load(fd, doc + self._suffix)
             if not found:
                 return
             if members:
                 found, parent = self._member(previous, members[:-1])
                 if found and type(parent) is dict and members[-1] in parent:
                     del parent[members[-1]]
-                    self._write(fd, doc + ".json", previous)
+                    self._write(fd, doc + self._suffix, previous)
             else:
-                os.unlink(doc + ".json", dir_fd=fd)
+                os.unlink(doc + self._suffix, dir_fd=fd)
                 os.fsync(fd)
         finally:
             os.close(fd)
@@ -211,6 +218,19 @@ class LibraryAdapter:
             if address:
                 _parts(address)
                 return []
+        # A document is a leaf of the colon directory hierarchy. Its
+        # dotted routine members are already projected at the parent.
+        # Check the final component in its parent, preserving real collisions.
+        if parts:
+            try:
+                parent = self._directory(parts[:-1])
+            except FileNotFoundError:
+                return []
+            try:
+                if self._load(parent, parts[-1] + self._suffix)[0]:
+                    return []
+            finally:
+                os.close(parent)
         try:
             fd = self._directory(parts)
         except (FileNotFoundError, NotADirectoryError):
@@ -230,8 +250,8 @@ class LibraryAdapter:
                     if name in names:
                         raise ValueError("Library file/directory collision")
                     names.add(name)
-                elif name.endswith(".json") and _SEGMENT.fullmatch(name[:-5]):
-                    stem = name[:-5]
+                elif name.endswith(self._suffix) and _SEGMENT.fullmatch(name[:-len(self._suffix)]):
+                    stem = name[:-len(self._suffix)]
                     if stem in names:
                         raise ValueError("Library file/directory collision")
                     found, value = self._load(fd, name)
@@ -259,5 +279,5 @@ class LibraryAdapter:
             os.close(fd)
 
 
-def create_adapter(directory, mode, value_type=None):
-    return LibraryAdapter(directory, mode, value_type)
+def create_adapter(directory, mode, value_type=None, suffix=".json"):
+    return LibraryAdapter(directory, mode, value_type, suffix)

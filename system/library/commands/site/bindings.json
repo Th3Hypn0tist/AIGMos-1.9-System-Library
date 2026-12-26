@@ -1,0 +1,123 @@
+{
+  "interfaces": {
+    "site.tree": {
+      "module_id": "SITE",
+      "type": "command",
+      "operation_id": "site.tree",
+      "inputs": [
+        {"name": "selection", "type_ref": "optional #SITE:<target> or published [#SITE:<target>]"}
+      ],
+      "outputs": [
+        {
+          "name": "projection",
+          "type_ref": "selected template paths and derived SiteTree"
+        }
+      ],
+      "result_contract": "CS internal Outcome / CSo",
+      "effect": "read"
+    },
+    "site.preview": {
+      "module_id": "SITE",
+      "type": "command",
+      "operation_id": "site.preview",
+      "inputs": [
+        {
+          "name": "path",
+          "type_ref": "selected relative .tmpl path"
+        },
+        {
+          "name": "mode",
+          "type_ref": "optional literal draft"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "projection",
+          "type_ref": "site navigation and shared panel geometry"
+        }
+      ],
+      "result_contract": "CS internal Outcome / CSo",
+      "effect": "read"
+    },
+    "site.publish": {
+      "module_id": "SITE",
+      "type": "command",
+      "operation_id": "site.publish",
+      "inputs": [
+        {
+          "name": "request",
+          "type_ref": "relative .tmpl path (its saved draft) or JSON object with path and exact raw .tmpl source"
+        }
+      ],
+      "outputs": [],
+      "result_contract": "CS internal Outcome / CSo",
+      "effect": "write"
+    },
+    "site.edit": {
+      "module_id": "SITE",
+      "type": "command",
+      "operation_id": "site.edit",
+      "inputs": [
+        {
+          "name": "request",
+          "type_ref": "JSON object: raw .tmpl text and optional typed action"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "projection",
+          "type_ref": "private editor draft, nodes, selection, selected palette and shared layout geometry"
+        }
+      ],
+      "result_contract": "CS internal Outcome / CSo",
+      "effect": "read"
+    },
+    "site.open": {
+      "module_id": "SITE",
+      "type": "command",
+      "operation_id": "site.open",
+      "inputs": [
+        {
+          "name": "path",
+          "type_ref": "selected relative .tmpl path"
+        },
+        {
+          "name": "mode",
+          "type_ref": "optional literal draft"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "projection",
+          "type_ref": "private selected Studio editor/draft projections and inventory"
+        }
+      ],
+      "result_contract": "CS internal Outcome / CSo",
+      "effect": "read"
+    },
+    "site.save": {
+      "module_id": "SITE",
+      "type": "command",
+      "operation_id": "site.save",
+      "inputs": [
+        {
+          "name": "request",
+          "type_ref": "JSON object with relative .tmpl path and exact raw .tmpl source; save only the corresponding STATE draft"
+        }
+      ],
+      "outputs": [],
+      "result_contract": "CS internal Outcome / CSo",
+      "effect": "write"
+    }
+  },
+  "cleanup": {
+    "module_id": "SITE",
+    "actions": [
+      "Close command admission. Do not delete drafts or published templates. No module-owned live resource."
+    ]
+  },
+  "source_evidence": {
+    "composition": "AIGMos.py#build",
+    "direct_external_communication": "No direct external channel; existing STATE and View facades are injected."
+  }
+}

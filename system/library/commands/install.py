@@ -1,4 +1,4 @@
-# deps: ["HC.CS", "HC.STATE", "HC.TER"]
+# deps: ["HC.CS", "HC.TER"]
 # libs: ["ERROR"]
 # target: CP
 """Explicit module-owned definition installation; no discovery or execution.
@@ -20,6 +20,10 @@ _RECORD = "$system.install:modules"
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 _SEGMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*\Z")
 _LIMIT = 65536
+_VIEW_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\.tmpl\Z")
+_NATIVE_ROUTINE = re.compile(r"routines/[A-Za-z0-9][A-Za-z0-9_.-]*\.cs\Z")
+_MAX_VIEWS = 128
+_MAX_VIEW_BYTES = 4 * 1024 * 1024
 
 
 def _module(value):
@@ -38,20 +42,42 @@ def _source(value, kind, module):
             _owned(value, "#" + kind + ":" + module + ":"))
 
 
+def _routine_source(source, module, version):
+    return (_source(source, "R", module) or
+            (version == 2 and type(source) is str and _NATIVE_ROUTINE.fullmatch(source) is not None))
+
+
 def _plan(module, value):
+    fields = {"module", "version", "routines", "prompts", "events", "runners"}
     if (not _module(module) or type(value) is not dict or
-            set(value) != {"module", "version", "routines", "prompts", "events", "runners"} or
-            value["module"] != module or type(value["version"]) is not int or
-            value["version"] != 1):
+            value.get("module") != module or type(value.get("version")) is not int):
         raise ValueError("Invalid module installation definition")
+    version = value["version"]
+    if version == 2:
+        fields |= {"views", "components"}
+        if "site" in value:
+            fields.add("site")
+    if version not in (1, 2) or set(value) != fields:
+        raise ValueError("Invalid module installation definition")
+    if version == 2:
+        views, components = value["views"], value["components"]
+        if "site" in value and (value["site"] != module or "index.tmpl" not in views):
+            raise ValueError("Invalid owned SITE target")
+        if (type(views) is not list or not 1 <= len(views) <= _MAX_VIEWS
+                or any(type(name) is not str or not _VIEW_NAME.fullmatch(name) for name in views)
+                or len(set(views)) != len(views)
+                or type(components) is not list or len(components) > 64
+                or any(not _module(name) or name == module for name in components)
+                or len(set(components)) != len(components)):
+            raise ValueError("Invalid explicit module view/component selection")
     routines, prompts, events, runners = (value[k] for k in ("routines", "prompts", "events", "runners"))
-    if (type(routines) is not dict or not routines or len(routines) > 256 or
+    if (type(routines) is not dict or (version == 1 and not routines) or len(routines) > 256 or
             type(prompts) is not list or len(prompts) > 256 or
             type(events) is not dict or len(events) > 256 or
             type(runners) is not dict or len(runners) > 256):
         raise ValueError("Invalid module definition collection")
     prefix = module + ":"
-    if (any(not _owned(target, "&" + prefix) or not _source(source, "R", module)
+    if (any(not _owned(target, "&" + prefix) or not _routine_source(source, module, version)
             for target, source in routines.items()) or
             any(not _source(source, "P", module) for source in prompts) or
             len(set(prompts)) != len(prompts) or
@@ -91,6 +117,20 @@ def read_plan(root, module):
     return _plan(module, json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs))
 
 
+def _record_plan(module, record):
+    if type(record) is not dict:
+        raise ValueError("Invalid installed module record")
+    if record.get("version") == 2:
+        plan = _plan(module, {k: v for k, v in record.items() if k != "view_snapshots"})
+        views = record.get("view_snapshots")
+        if (type(views) is not dict or set(views) != set(plan["views"])
+                or any(type(raw) is not str or not raw or len(raw.encode("utf-8")) > _LIMIT
+                       for raw in views.values())):
+            raise ValueError("Invalid installed view snapshots")
+        return plan
+    return _plan(module, record)
+
+
 def _records(state):
     present, value = state.get_entry(_RECORD)
     if not present:
@@ -98,15 +138,103 @@ def _records(state):
     if type(value) is not dict or len(value) > 256:
         raise ValueError("Invalid installed module records")
     for module, record in value.items():
-        _plan(module, record)
+        _record_plan(module, record)
     return value
+
+
+def _view_selection(records, module):
+    """Only explicit installed component closure; never discover providers."""
+    templates, visited = {}, set()
+    total = 0
+
+    def visit(name, stack):
+        nonlocal total
+        if name in stack or len(stack) >= 32:
+            raise ValueError("Invalid MetaModule component cycle/depth")
+        if name in visited:
+            return
+        if name not in records:
+            raise ValueError("Component must be installed explicitly first")
+        record = records[name]
+        plan = _record_plan(name, record)
+        if plan["version"] != 2:
+            raise ValueError("Component has no installed view contract")
+        for child in plan["components"]:
+            visit(child, stack + (name,))
+        for path, raw in record["view_snapshots"].items():
+            total += len(raw.encode("utf-8"))
+            if len(templates) >= _MAX_VIEWS or total > _MAX_VIEW_BYTES:
+                raise ValueError("Installed view selection exceeds bounds")
+            templates[name + "/" + path] = raw
+        visited.add(name)
+
+    visit(module, ())
+    return templates
+
+
+def installed_views(records, module):
+    """Detached installed .tmpl selection for a trusted View host."""
+    if type(records) is not dict or len(records) > 256 or not _module(module):
+        raise ValueError("Invalid installed module selection")
+    return _view_selection(records, module)
+
+
+def _read_views(root, module, names):
+    # Read the selected MetaModule's own definition sources, not a global
+    # view directory. The explicit local installer still owns admission.
+    directory = Path(root).resolve()
+    for part in ("library", "metamodules", module, "views"):
+        directory = directory / part
+        if directory.is_symlink() or not directory.is_dir():
+            raise ValueError("Missing selected MetaModule views directory")
+    result = {}
+    for name in names:
+        fd = os.open(directory / name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > _LIMIT:
+                raise ValueError("Unsafe MetaModule view source")
+            raw = stream.read(_LIMIT + 1)
+        if not raw or len(raw) > _LIMIT:
+            raise ValueError("Invalid MetaModule view source size")
+        result[name] = raw.decode("utf-8")
+    return result
+
+
+def _read_native_routine(root, module, source):
+    directory = Path(root).resolve()
+    for part in ("library", "metamodules", module, "routines"):
+        directory = directory / part
+        if directory.is_symlink() or not directory.is_dir():
+            raise ValueError("Missing selected MetaModule routines directory")
+    fd = os.open(directory / source.split("/")[1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > _LIMIT:
+            raise ValueError("Unsafe MetaModule routine source")
+        raw = stream.read(_LIMIT + 1)
+    if not raw or len(raw) > _LIMIT:
+        raise ValueError("Invalid MetaModule routine source size")
+    return [line.strip() for line in raw.decode("utf-8").splitlines() if line.strip()]
+
+
+def _view_only_routine_upgrade(old, new):
+    # Explicit reinstall may activate previously absent, module-owned routines
+    # without changing any existing view, prompt, component or SITE selection.
+    return (old.get("version") == new.get("version") == 2
+            and all(not old[key] for key in ("routines", "events", "runners"))
+            and bool(new["routines"])
+            and {k: v for k, v in old.items() if k not in ("routines", "events", "runners")}
+                == {k: v for k, v in new.items() if k not in ("routines", "events", "runners")})
 
 
 def _definitions(state, records, staged=None):
     staged = {} if staged is None else staged
     events, runners = {}, {}
     for module, record in sorted(records.items()):
-        _plan(module, record)
+        plan = _record_plan(module, record)
+        if plan["version"] == 2:
+            _view_selection(records, module)
         for name, target in record["runners"].items():
             if target in staged:
                 routine = staged[target]
@@ -126,23 +254,73 @@ def installed_definitions(state):
     return _definitions(state, _records(state))
 
 
-def bind(errors, state, ter, root):
+def bind(errors, state, ter, root, resolve_view=None, site_enabled=False, *, prepare_chat=None):
     def handle(raw, context):
         created = []
+        replaced = {}
+        updated = []
         record_written = False
         previous = None
+        undo_chat = None
         try:
-            module, = parse_arguments(raw, exact=1)
+            args = parse_arguments(raw, min_args=1, max_args=2)
+            module = args[0]
+            upgrade = len(args) == 2 and args[1] == "site"
+            compose = len(args) == 2 and args[1] == "composition"
+            if len(args) == 2 and not (upgrade or compose):
+                raise ValueError("Invalid installation migration")
             plan = read_plan(root, module)
+            if "site" in plan and not site_enabled:
+                errors.fail("INSTALL_DEFINITION",
+                    "Selected #SITE mount required; provision the SITE owner configuration and restart AIGMos",
+                    "INSTALL", cs=context)
             previous = _records(state)
-            if module in previous and previous[module] != plan:
-                raise ValueError("An explicit migration is required")
+            record = dict(plan)
+            if plan["version"] == 2:
+                if not callable(resolve_view):
+                    raise ValueError("View installation capability not selected")
+                record["view_snapshots"] = _read_views(root, module, plan["views"])
+            if module in previous and previous[module] != record:
+                old = previous[module]
+                view_fields = {"views", "view_snapshots"}
+                site_upgrade = (upgrade and old.get("site") == record.get("site") == module
+                    and set(old["views"]).issubset(record["views"])
+                    and {k:v for k,v in old.items() if k not in view_fields} ==
+                        {k:v for k,v in record.items() if k not in view_fields})
+                composition_fields = view_fields | {"components"}
+                composition_upgrade = (compose and old.get("version") == record.get("version") == 2
+                    and "site" not in old and "site" not in record
+                    and set(old["components"]).issubset(record["components"])
+                    and set(old["views"]).issubset(record["views"])
+                    and {k:v for k,v in old.items() if k not in composition_fields} ==
+                        {k:v for k,v in record.items() if k not in composition_fields}
+                    and all(record["view_snapshots"].get(k) == v for k,v in old["view_snapshots"].items()))
+                if not site_upgrade and not composition_upgrade and not _view_only_routine_upgrade(old, record):
+                    raise ValueError("An explicit migration is required")
+            if compose and module not in previous:
+                raise ValueError("No installed composition selected for migration")
+            if upgrade and (module not in previous or plan.get("site") != module):
+                raise ValueError("No installed SITE selected for migration")
+            records = dict(previous, **{module: record})
+            if len(records) > 256:
+                raise ValueError("Installed module limit")
+            if sum(len(raw.encode("utf-8")) for row in records.values()
+                   for raw in row.get("view_snapshots", {}).values()) > _MAX_VIEW_BYTES:
+                raise ValueError("Installed view storage exceeds bounds")
+            if plan["version"] == 2:
+                templates = _view_selection(records, module)
+                # Reuse the same include resolver and layout parser as all Views.
+                for path in plan["views"]:
+                    resolve_view(templates, module + "/" + path)
             staged = {}
             missing = []
             for target, source in plan["routines"].items():
-                found, routine = state.get_entry(source)
-                if not found or type(routine) is not list:
-                    raise ValueError("Missing routine library definition")
+                if _NATIVE_ROUTINE.fullmatch(source):
+                    routine = _read_native_routine(root, module, source)
+                else:
+                    found, routine = state.get_entry(source)
+                    if not found or type(routine) is not list:
+                        raise ValueError("Missing routine library definition")
                 ter.validate_routine(routine)
                 found, existing = state.get_entry(target)
                 if found and existing != routine:
@@ -154,19 +332,45 @@ def bind(errors, state, ter, root):
                 found, prompt = state.get_entry(source)
                 if not found or type(prompt) is not str:
                     raise ValueError("Missing prompt library definition")
-            records = dict(previous, **{module: plan})
-            if len(records) > 256:
-                raise ValueError("Installed module limit")
             definitions = _definitions(state, records, staged)
             # Check every runner before the first write, including earlier
             # installations. TER.reload publishes only a validated candidate.
             for routine in definitions[2].values():
                 ter.validate_routine(routine)
-            if module in previous and not missing:
+            site_missing = {}
+            if "site" in plan:
+                # Preserve the selected installed includes under the owning SITE root.
+                selected = {path[len(module)+1:] if path.startswith(module + "/") else path: raw
+                            for path, raw in templates.items()}
+                for path, raw in selected.items():
+                    target = "#SITE:" + module + ":" + path.replace("/", ":")
+                    found, existing = state.get_entry(target)
+                    if not found:
+                        site_missing[target] = raw
+                    elif module not in previous and existing != raw:
+                        raise ValueError("Existing SITE source requires explicit migration")
+                    elif upgrade and existing != raw:
+                        old_raw = previous[module]["view_snapshots"].get(path)
+                        if old_raw is None or existing != old_raw:
+                            raise ValueError("Published SITE has local edits; migrate manually")
+                        replaced[target] = existing
+                        site_missing[target] = raw
+            chat_apply = prepare_chat(module) if callable(prepare_chat) else None
+            if module in previous and previous[module] == record and not missing and not site_missing:
+                if chat_apply is not None:
+                    undo_chat = chat_apply()
                 return success({"module": module, "routines": len(staged), "installed": True})
+            for target, raw in site_missing.items():
+                state.set(target, raw)
+                if target not in replaced:
+                    created.append(target)
+                else:
+                    updated.append(target)
             for target in missing:
                 state.set(target, staged[target])
                 created.append(target)
+            if chat_apply is not None:
+                undo_chat = chat_apply()
             state.set(_RECORD, records)
             record_written = True
             ter.reload(*definitions)
@@ -174,6 +378,8 @@ def bind(errors, state, ter, root):
         except Exception as error:
             # Recover ordinary failed publication; never claim an atomic
             # transaction across separate STATE writes or a process crash.
+            if undo_chat is not None:
+                undo_chat()
             if record_written:
                 if previous:
                     state.set(_RECORD, previous)
@@ -181,6 +387,8 @@ def bind(errors, state, ter, root):
                     state.delete(_RECORD)
             for target in reversed(created):
                 state.delete(target)
+            for target in reversed(updated):
+                state.set(target, replaced[target])
             if isinstance(error, (OSError, ValueError)):
                 errors.fail("INSTALL_DEFINITION", "Module installation rejected", "INSTALL", cs=context)
             raise

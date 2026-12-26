@@ -104,3 +104,191 @@
 .wg-status[data-status="warning"] { color: var(--status-warning); }
 .wg-status[data-status="error"] { color: var(--status-error); }
 .wg-status[data-status="info"] { color: var(--status-info); }
+
+/* Shared workbench and searchable selector, using the active theme tokens. */
+.wg-workspace {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) minmax(13rem, 19rem);
+  min-height: 0;
+  color: var(--text-primary);
+  background: var(--page-bg);
+}
+.wg-workspace-nav, .wg-workspace-settings {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  min-width: 0;
+  overflow: auto;
+  background: var(--surface-bg);
+}
+.wg-workspace-nav { border-right: 1px solid var(--border-color); }
+.wg-workspace-settings { border-left: 1px solid var(--border-color); }
+.wg-workspace-settings h3 { margin: 0; font-size: var(--font-size-md); }
+.wg-nav-link { text-align: left; }
+.wg-settings-hidden { grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); }
+.wg-settings-hidden > .wg-workspace-settings { display: none; }
+.wg-settings-section {
+  border-top: 1px solid var(--border-color);
+  padding-block: var(--space-3);
+  overflow-wrap: anywhere;
+}
+.wg-settings-section > summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+.wg-settings-section label {
+  display: grid;
+  gap: var(--space-1);
+  margin-block: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+.wg-settings-section :is(input, select, textarea, button) {
+  box-sizing: border-box;
+  max-width: 100%;
+  color: var(--control-fg);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  font: inherit;
+}
+.wg-settings-section :is(input, select, textarea) { width: 100%; }
+.wg-settings-section button { margin: var(--space-1); cursor: pointer; }
+.wg-conversation {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+}
+.wg-conversation-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+.wg-conversation-title { font-size: var(--font-size-lg); margin: 0 auto 0 0; }
+.wg-context-meter { width: 6rem; accent-color: var(--status-info); }
+.wg-conversation-log { overflow: auto; padding: var(--space-6) var(--space-4); min-height: 0; }
+.wg-message {
+  max-width: 48rem;
+  margin: 0 auto var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  overflow-wrap: anywhere;
+}
+.wg-message[data-speaker="user"] {
+  background: var(--surface-raised-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+.wg-message strong { font-size: var(--font-size-sm); color: var(--text-secondary); }
+.wg-message p { white-space: pre-wrap; margin: var(--space-2) 0 0; }
+.wg-composer {
+  width: min(100% - 2rem, 48rem);
+  margin: 0 auto var(--space-4);
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--surface-bg);
+}
+.wg-composer textarea { resize: vertical; min-height: 4rem; max-height: 12rem; }
+.wg-composer-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-2); }
+.wg-composer > .wg-status { margin: var(--space-1) 0 0; }
+.wg-picker { position: relative; min-width: 0; flex: 1; }
+.wg-picker-trigger {
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
+}
+.wg-picker-panel {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  width: min(28rem, 100%);
+  max-height: min(60vh, 30rem);
+  overflow: auto;
+  z-index: 4;
+  box-sizing: border-box;
+  background: var(--surface-raised-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: 0 8px 24px #0005;
+  gap: var(--space-2);
+}
+.wg-choice-list { display: grid; gap: var(--space-1); max-height: 16rem; overflow: auto; }
+.wg-choice {
+  display: grid;
+  gap: var(--space-1);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.wg-choice small { color: var(--text-secondary); }
+.wg-choice:hover, .wg-choice[aria-pressed="true"] { background: var(--control-bg-hover); border-color: var(--control-border); }
+.wg-choice:focus-visible, .wg-picker-trigger:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.wg-choice:disabled { opacity: var(--state-disabled-opacity); cursor: default; }
+@media (max-width: 900px) {
+  .wg-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(22rem, 1fr) auto; overflow: auto; }
+  .wg-workspace-nav { flex-direction: row; flex-wrap: wrap; align-items: center; border: 0; }
+  .wg-workspace-settings { border: 0; border-top: 1px solid var(--border-color); overflow: visible; }
+  .wg-settings-hidden { grid-template-rows: auto minmax(22rem, 1fr); }
+}
+
+.wg-symbolviewer { display: flex; flex-direction: column; }
+.wg-symbolviewer > .wg-conversation-log { flex: 1; overflow: auto; }
+.wg-symbolviewer pre { overflow: auto; white-space: pre; max-width: 100%; }
+.wg-symbolviewer p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wg-cs-panel, .wg-editor-panel { padding: var(--space-2); display: flex; flex-direction: column; gap: var(--space-2); }
+.wg-cs-panel textarea { min-height: 2.5rem; resize: vertical; }
+.wg-cs-panel pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wg-context-strip { display: flex; align-items: center; gap: var(--space-2); padding-inline: var(--space-2); font-size: var(--font-size-sm); }
+.wg-settings-panel .wg-picker-panel { position: static; width: 100%; max-height: none; box-shadow: none; }
+.wg-settings-panel .wg-workspace-settings { padding: var(--space-2); border: 0; }
+.wg-editor-panel textarea { flex: 1; min-height: 8rem; font-family: monospace; }
+
+/* Shared source editor, ordered bindings and compact controls. */
+.wg-definition-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); }
+.wg-definition-bindings { display: grid; gap: var(--space-2); margin-block: var(--space-3); }
+.wg-definition-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.wg-editor-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wg-editor-panel details textarea { width: 100%; }
+@media (max-width: 700px) { .wg-definition-heading { grid-template-columns: minmax(0, 1fr); } }
+
+/* Compact selected navigation and readable long-form content. */
+.wg-nav-stack { display: flex; flex-direction: column; gap: var(--space-1); }
+.wg-nav-stack > a { display: block; color: var(--text-secondary); text-decoration: none; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+.wg-nav-stack > a:hover, .wg-nav-stack > a[aria-current="page"] { color: var(--text-primary); background: var(--control-bg-hover); }
+.wg-nav-stack > a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.wg-message { line-height: 1.65; }
+.wg-message pre { overflow: auto; font-family: var(--font-family-mono); font-size: var(--font-size-sm); }
+.wg-editor-panel textarea { font-family: var(--font-family-mono); line-height: 1.6; }
+
+/* Compact reusable CS/chat composer. Actions are controls, not authority. */
+.wg-cs-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+.wg-cs-toolbar .wg-select { flex: 1 1 10rem; min-width: 0; max-width: 22rem; }
+.wg-cs-toolbar .wg-button { flex: 0 0 auto; width: auto; }
+.wg-cs-panel { min-width: 0; overflow: auto; }
+.wg-cs-panel textarea { width: 100%; box-sizing: border-box; }
+.wg-cs-panel pre:empty { display: none; }
+.wg-panel, .wg-settings-panel, .wg-context-strip { min-width: 0; overflow-wrap: anywhere; }
+.wg-context-strip { flex-wrap: wrap; }
+.wg-symbolviewer .wg-message { max-width: 56rem; width: 100%; margin-inline: auto; box-sizing: border-box; }
+.wg-settings-panel .wg-composer-toolbar { flex-wrap: wrap; }
+@media (max-width: 700px) { .wg-cs-toolbar .wg-select { flex-basis: 100%; max-width: none; } }

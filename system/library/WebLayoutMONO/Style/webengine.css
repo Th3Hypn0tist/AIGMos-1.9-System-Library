@@ -7,6 +7,7 @@
   min-height: 100vh;
   margin: 0;
   font-family: var(--font-family-ui);
+  font-size: var(--font-size-md);
   line-height: var(--line-height-ui);
   color: var(--text-primary);
   background: var(--page-bg);
@@ -100,4 +101,55 @@
   min-width: 0;
   min-height: 0;
   overflow: auto;
+}
+
+/* Read-only published SITE preview: unbound slots are visible, not active. */
+.we-site-preview .we-layout-layout {
+  height: calc(100vh - 12rem);
+  min-height: 20rem;
+}
+
+.we-layout-unbound {
+  border: var(--border-width) solid var(--border-color);
+  padding: var(--space-3);
+  color: var(--text-secondary);
+}
+
+/* Full-width workbench when a selected SITE mounts a workbench projector. */
+.we-workspace-shell .we-main { box-sizing: border-box; width: 100%; padding: 0; }
+.we-workspace-shell .we-page { gap: 0; }
+.we-workspace-shell .we-page > h1 { margin: var(--space-2) var(--space-4); font-size: var(--font-size-lg); }
+.we-workspace-shell .we-page > .we-nav { padding-inline: var(--space-4); }
+.we-workspace-shell.we-site-preview .we-layout-layout { height: calc(100dvh - 9rem); }
+.we-workspace-shell .we-layout-panel.wg-workspace { overflow: hidden; }
+@media (max-width: 900px) {
+  .we-workspace-shell .we-layout-panel.wg-workspace { overflow: auto; }
+}
+
+/* A lone chat's own workbench replaces redundant single-page SITE chrome. */
+body.we-standalone-chat-page { margin: 0; }
+.we-standalone-chat.we-site-preview .we-layout-layout { height: 100dvh; min-height: 0; }
+
+
+/* SITE navigation is projected from the selected hierarchy, not chat actions. */
+.we-site-preview .we-main { box-sizing: border-box; width: 100%; max-width: none; padding: var(--space-3); }
+.we-site-preview .we-header .we-nav-item + .we-nav-item::before { content: " : "; color: var(--text-secondary); padding-right: var(--space-2); }
+.we-site-preview .we-site-with-children { display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); gap: var(--space-3); }
+.we-site-preview .we-site-with-children > .we-nav { flex-direction: column; align-items: flex-start; }
+.we-site-preview .we-layout-layout { height: calc(100dvh - 6rem); }
+.we-site-preview .wg-settings-panel { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2); }
+.we-site-preview .wg-settings-panel .wg-workspace-settings { width: auto; min-width: 0; }
+@media (max-width: 700px) { .we-site-preview .we-site-with-children { grid-template-columns: 1fr; } }
+
+/* Explicit .tmpl cells, rather than intrinsic content, own available space. */
+.we-site-preview .we-layout-cell { overflow: hidden; }
+.we-site-preview .we-layout-row { overflow: hidden; }
+.we-site-preview .we-layout-panel { box-sizing: border-box; max-width: 100%; }
+.we-site-preview .we-layout-cell.we-pane-collapsed { display: none; }
+.we-site-preview .we-page { min-width: 0; min-height: 0; }
+@media (max-width: 700px) {
+  .we-site-preview .we-layout-layout { height: auto; min-height: 0; }
+  .we-site-preview .we-layout-row:has(> .we-layout-cell + .we-layout-cell) { flex-direction: column; overflow: visible; }
+  .we-site-preview .we-layout-row:has(> .we-layout-cell + .we-layout-cell) > .we-layout-cell { flex: 1 1 auto !important; min-height: 10rem; }
+  .we-site-preview .wg-symbolviewer { min-height: 20rem; max-height: 65dvh; }
 }

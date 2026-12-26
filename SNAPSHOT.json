@@ -3,7 +3,7 @@
   "source": {
     "repository": "Th3Hypn0tist/AIGMos-1.9",
     "branch": "coderunner",
-    "commit": "3c9064c59a890aebc28c122f56ba8c35e12cfa0b"
+    "commit": "ec9902ffa1f1ae1ef2345a49f9df1bc7720f306f"
   },
   "direction": "AIGMos -> backup",
   "selection": [
@@ -692,20 +692,20 @@
     {
       "path": "system/library/WebLayoutMONO/Style/tokens/base.css",
       "mode": "100644",
-      "git_blob": "c1e3efbe542c602d8abd53b521f2e069f1dfd510",
-      "bytes": 612
+      "git_blob": "392f7061fd7ffef183e074518b840b518cd02a48",
+      "bytes": 618
     },
     {
       "path": "system/library/WebLayoutMONO/Style/webengine.css",
       "mode": "100644",
-      "git_blob": "d6fd1f168f834acb46463f21ecf7e10e79d04f15",
-      "bytes": 1738
+      "git_blob": "465c9b873b5a2a2caaafb0a50fcc63f63356d19b",
+      "bytes": 4748
     },
     {
       "path": "system/library/WebLayoutMONO/Style/webgui.css",
       "mode": "100644",
-      "git_blob": "c1b0e6d1506043c64f9d5c14c02d2b8767facc34",
-      "bytes": 2104
+      "git_blob": "dc3256e4a63a28cb55359ef94b4b8545818d07ae",
+      "bytes": 10478
     },
     {
       "path": "system/library/WebLayoutMONO/WebEngine/.github/workflows/test.yml",
@@ -1268,8 +1268,8 @@
     {
       "path": "system/library/adapters/lib.py",
       "mode": "100644",
-      "git_blob": "088a812b895a664f6801223364d1bc7eb4b559cd",
-      "bytes": 9586
+      "git_blob": "65bf1ccbf2e2928c48a050ec167b770f15c30d27",
+      "bytes": 10565
     },
     {
       "path": "system/library/adapters/mem.py",
@@ -1292,8 +1292,8 @@
     {
       "path": "system/library/adapters/ollama.py",
       "mode": "100644",
-      "git_blob": "7dccf713a4e143ebf6be08f196964dcdb94fb8e1",
-      "bytes": 13447
+      "git_blob": "c5c7c7be16fb924515678d960133630b06cb98da",
+      "bytes": 14331
     },
     {
       "path": "system/library/adapters/openai_compatible.py",
@@ -1352,26 +1352,38 @@
     {
       "path": "system/library/commands/add.py",
       "mode": "100644",
-      "git_blob": "7889c00e66ed50d78900d84c12d850b778a9d703",
-      "bytes": 2017
+      "git_blob": "6f0d3715d0983cadf35d4ce1ff9a611d81a847f0",
+      "bytes": 2138
     },
     {
       "path": "system/library/commands/basic.py",
       "mode": "100644",
-      "git_blob": "27443ac4f8edce0f4fdb18e16991f377b87d70e4",
-      "bytes": 3363
+      "git_blob": "30447ae60c8e9247978d98a11a2e4ebe3a488c1f",
+      "bytes": 4421
     },
     {
       "path": "system/library/commands/basic/bindings.json",
       "mode": "100644",
-      "git_blob": "20d9fda39a1b31b6ffedd398f7d18ab6b7c2c9c5",
-      "bytes": 5581
+      "git_blob": "674ee717c25e30fd2d0d2ca2d97c5fe147d05b54",
+      "bytes": 6834
     },
     {
       "path": "system/library/commands/basic/module.json",
       "mode": "100644",
-      "git_blob": "473d4aafac985620338b3bfc2cb10153dcf66c2e",
-      "bytes": 4830
+      "git_blob": "063eded6dfcebd07add20ec322cde0120cbbcc91",
+      "bytes": 5629
+    },
+    {
+      "path": "system/library/commands/cat.py",
+      "mode": "100644",
+      "git_blob": "79fc1e7ea5c006d3120b4eba3938c059170bb58f",
+      "bytes": 634
+    },
+    {
+      "path": "system/library/commands/cp.py",
+      "mode": "100644",
+      "git_blob": "46b16f39a8220a9beec9cb48278d78d8266f6abf",
+      "bytes": 748
     },
     {
       "path": "system/library/commands/cw/__init__.py",
@@ -1430,8 +1442,8 @@
     {
       "path": "system/library/commands/expose/start.py",
       "mode": "100644",
-      "git_blob": "4bc21237ad5c1e55fba766d5a25fe15f4a343cdc",
-      "bytes": 582
+      "git_blob": "d713f12f1377f3ce3d4b58312fca0d8bdfe8609e",
+      "bytes": 1299
     },
     {
       "path": "system/library/commands/expose/status.py",
@@ -1454,8 +1466,8 @@
     {
       "path": "system/library/commands/expose_control/bindings.json",
       "mode": "100644",
-      "git_blob": "4c4a9b6f73d7b116584ff1adda13965894cf039f",
-      "bytes": 1901
+      "git_blob": "586b858226a219fc3f0868b903abb8436b788b45",
+      "bytes": 2196
     },
     {
       "path": "system/library/commands/expose_control/module.json",
@@ -1472,8 +1484,8 @@
     {
       "path": "system/library/commands/help.py",
       "mode": "100644",
-      "git_blob": "d2fc54afe581a4dcd04aa496b8aa79ebebf0a0e4",
-      "bytes": 2296
+      "git_blob": "f3d40287ee544ee9d459f48f4915a63a5d987747",
+      "bytes": 3315
     },
     {
       "path": "system/library/commands/help/bindings.json",
@@ -1514,26 +1526,44 @@
     {
       "path": "system/library/commands/install.py",
       "mode": "100644",
-      "git_blob": "e65097e5dfa619a830cbbde4e73d36cc97b517df",
-      "bytes": 7920
+      "git_blob": "683cb358ce6849011752cff1d2fefb983469359e",
+      "bytes": 18945
     },
     {
       "path": "system/library/commands/install/bindings.json",
       "mode": "100644",
-      "git_blob": "9b4cc0247f646ba20f20639d6a531f4be106c732",
-      "bytes": 886
+      "git_blob": "273c84114e6962bb6f8bbef6fda98ffba54f0039",
+      "bytes": 1074
     },
     {
       "path": "system/library/commands/install/module.json",
       "mode": "100644",
-      "git_blob": "a9aa2d2493a5b9c96c9ebeb0d1e81f29807bb580",
-      "bytes": 2477
+      "git_blob": "06fefb3ce0e9a19c9aaa984ded2b46d60055020f",
+      "bytes": 3103
     },
     {
       "path": "system/library/commands/ls.py",
       "mode": "100644",
-      "git_blob": "d299f1c5c9461c6e4fe7daaa115a38b7234bfdf8",
-      "bytes": 495
+      "git_blob": "d02b77bcf5204495b85dffcf01e1644e8215cf03",
+      "bytes": 1307
+    },
+    {
+      "path": "system/library/commands/mcp/discover.py",
+      "mode": "100644",
+      "git_blob": "b65384d1059d8c5af77b7bdee30116147cd1064a",
+      "bytes": 3514
+    },
+    {
+      "path": "system/library/commands/mcp/save.py",
+      "mode": "100644",
+      "git_blob": "11e3c0fa642b142f4c41df70be48213593171769",
+      "bytes": 2005
+    },
+    {
+      "path": "system/library/commands/run/__init__.py",
+      "mode": "100644",
+      "git_blob": "a75253e38f99e0b3ca0e563d1d0e9e4f676ec512",
+      "bytes": 355
     },
     {
       "path": "system/library/commands/run/flush.py",
@@ -1568,8 +1598,8 @@
     {
       "path": "system/library/commands/set.py",
       "mode": "100644",
-      "git_blob": "23b90827300aaf549f0aaf344243aca6c12219d2",
-      "bytes": 1399
+      "git_blob": "677455267c1f2353e24befd15275ecdddaa667c6",
+      "bytes": 1520
     },
     {
       "path": "system/library/commands/setup/commit.py",
@@ -1608,10 +1638,76 @@
       "bytes": 1268
     },
     {
+      "path": "system/library/commands/site/authoring.py",
+      "mode": "100644",
+      "git_blob": "8f7f35e52725209b22ac7fe7365444f6a1667c0a",
+      "bytes": 2043
+    },
+    {
+      "path": "system/library/commands/site/bindings.json",
+      "mode": "100644",
+      "git_blob": "025abf7a680daa97e441b12151efa60e6ab6d4c7",
+      "bytes": 3342
+    },
+    {
+      "path": "system/library/commands/site/edit.py",
+      "mode": "100644",
+      "git_blob": "1dc0db4cf065e3afa7870141cbb4270c1369a1d9",
+      "bytes": 990
+    },
+    {
+      "path": "system/library/commands/site/module.json",
+      "mode": "100644",
+      "git_blob": "088189370e8b4138e038edf2159e21febbfb8fa3",
+      "bytes": 3389
+    },
+    {
+      "path": "system/library/commands/site/open.py",
+      "mode": "100644",
+      "git_blob": "8d3bb55227936fa3cd554697f0d52d8ee3d90310",
+      "bytes": 1829
+    },
+    {
+      "path": "system/library/commands/site/preview.py",
+      "mode": "100644",
+      "git_blob": "9fe0b00d498d2cd5b65c58098442a9c47e30cac4",
+      "bytes": 993
+    },
+    {
+      "path": "system/library/commands/site/publish.py",
+      "mode": "100644",
+      "git_blob": "97c628187912af5fb605bc3070886b59bbbb9420",
+      "bytes": 1084
+    },
+    {
+      "path": "system/library/commands/site/register.py",
+      "mode": "100644",
+      "git_blob": "78c4b2ceb0c6cacb735cc1a2f06f290c92ca537f",
+      "bytes": 1393
+    },
+    {
+      "path": "system/library/commands/site/save.py",
+      "mode": "100644",
+      "git_blob": "4be32e67da8ef8ce7410e819e6b00161a5f11af1",
+      "bytes": 657
+    },
+    {
+      "path": "system/library/commands/site/support.py",
+      "mode": "100644",
+      "git_blob": "5a780792622244919d480d2e0b7d03abd4017744",
+      "bytes": 4126
+    },
+    {
+      "path": "system/library/commands/site/tree.py",
+      "mode": "100644",
+      "git_blob": "e87d6d9ec254067018594bdd11cd6a9a2d3c3d8d",
+      "bytes": 1213
+    },
+    {
       "path": "system/library/commands/state/copy.py",
       "mode": "100644",
-      "git_blob": "4810d0698fe4cd1a304c294c7e28f0614763c549",
-      "bytes": 613
+      "git_blob": "257a078050c41c223187d05b501fdba8fefc3ca0",
+      "bytes": 345
     },
     {
       "path": "system/library/commands/state/eq.py",
@@ -1638,6 +1734,18 @@
       "bytes": 1801
     },
     {
+      "path": "system/library/commands/tool/save.py",
+      "mode": "100644",
+      "git_blob": "fba95dfb79e6ca725c2629c49a6119919cb6c65d",
+      "bytes": 1917
+    },
+    {
+      "path": "system/library/expose/definition_projection.py",
+      "mode": "100644",
+      "git_blob": "f55b7651bc13d123bb3ed5cd455b6f9644c5dd82",
+      "bytes": 23309
+    },
+    {
       "path": "system/library/expose/rest.py",
       "mode": "100644",
       "git_blob": "fbc144b4e82911a0a486176012d80e83b36b6b7c",
@@ -1646,8 +1754,14 @@
     {
       "path": "system/library/expose/rest_http_cp.py",
       "mode": "100644",
-      "git_blob": "3496e0c6043289104881d47114fb8721f8ca3505",
-      "bytes": 9469
+      "git_blob": "8c228ad17fd59444f243974da31c981f54382050",
+      "bytes": 21535
+    },
+    {
+      "path": "system/library/expose/site_projection.py",
+      "mode": "100644",
+      "git_blob": "02fef3a4b95db57306d79a7750234adf1f721520",
+      "bytes": 35728
     },
     {
       "path": "system/library/expose/static_html.py",
@@ -1658,8 +1772,8 @@
     {
       "path": "system/library/expose/webengine.py",
       "mode": "100644",
-      "git_blob": "65afa5fa64f03f146f686dd210094525bd68c415",
-      "bytes": 7809
+      "git_blob": "2028ce88d6a1299a44512a5f871477e4bbea230e",
+      "bytes": 47821
     },
     {
       "path": "system/library/foundation_cp.py",
@@ -1670,14 +1784,44 @@
     {
       "path": "system/library/manifest.json",
       "mode": "100644",
-      "git_blob": "96c4f568f95df91d9d653e6599f18b3fb884f87b",
-      "bytes": 12628
+      "git_blob": "93dfb86d2e735470c9c85cc460e175c9cbe8464c",
+      "bytes": 14127
     },
     {
       "path": "system/library/panels/menupanel.py",
       "mode": "100644",
       "git_blob": "abb59a794708d2c3b357b9936eceb8571b912e25",
       "bytes": 5815
+    },
+    {
+      "path": "system/library/prompts/bot/coder.json",
+      "mode": "100644",
+      "git_blob": "452fe9c4601a2d61a10bb50ee5481aa41abc6297",
+      "bytes": 1344
+    },
+    {
+      "path": "system/library/prompts/bot/coder_modules.json",
+      "mode": "100644",
+      "git_blob": "cbf22e9e3d1b47eeedd284bc1fc3ed1625f8db61",
+      "bytes": 15206
+    },
+    {
+      "path": "system/library/prompts/bot/coder_platform.json",
+      "mode": "100644",
+      "git_blob": "bb805d7a32837ba370b6aec7e899fd2021bbb111",
+      "bytes": 7446
+    },
+    {
+      "path": "system/library/prompts/bot/coder_runtime.json",
+      "mode": "100644",
+      "git_blob": "561bdc3688dd1a57def7b7c4ba1200e5104b6f41",
+      "bytes": 16743
+    },
+    {
+      "path": "system/library/prompts/bot/coder_web.json",
+      "mode": "100644",
+      "git_blob": "81ff328596a1fee1def071d08b1b4416f6c73722",
+      "bytes": 11377
     },
     {
       "path": "system/library/prompts/coder_prompt.json",
@@ -1690,6 +1834,36 @@
       "mode": "100644",
       "git_blob": "1f3dd8ec578d26e6f7f9e22bdb64ee902faa8f40",
       "bytes": 226
+    },
+    {
+      "path": "system/library/prompts/development.json",
+      "mode": "100644",
+      "git_blob": "e930bb167cf17ad802651b0769b3a50a187ba019",
+      "bytes": 793
+    },
+    {
+      "path": "system/library/prompts/roles/coder.json",
+      "mode": "100644",
+      "git_blob": "ca91a0487fbd9228130ff11ed56afe21eecfef81",
+      "bytes": 465
+    },
+    {
+      "path": "system/library/prompts/roles/jeeves.json",
+      "mode": "100644",
+      "git_blob": "bb297f615c2ac3732f549e3d91585dd6adbfe4e0",
+      "bytes": 514
+    },
+    {
+      "path": "system/library/prompts/system_definition.json",
+      "mode": "100644",
+      "git_blob": "eded5c204d6038a4cee9f8837063fa5ac6f918d8",
+      "bytes": 4559
+    },
+    {
+      "path": "system/library/roles/coder.role",
+      "mode": "100644",
+      "git_blob": "1b7208c74e07dd3473118950a73be015dc519114",
+      "bytes": 333
     },
     {
       "path": "system/library/roles/coderunner_architect.role",
@@ -1746,6 +1920,12 @@
       "bytes": 1321
     },
     {
+      "path": "system/library/roles/jeeves.role",
+      "mode": "100644",
+      "git_blob": "52291a79c3b91020e98b976380e035e9861350b1",
+      "bytes": 3712
+    },
+    {
       "path": "system/library/routines/coder.json",
       "mode": "100644",
       "git_blob": "b10ce3bdbca80a48ecded9097f7a0789d8bac86a",
@@ -1758,6 +1938,12 @@
       "bytes": 1875
     },
     {
+      "path": "system/library/routines/jeeves.json",
+      "mode": "100644",
+      "git_blob": "de27b9f4167312d45026a2a72da92ca8c36f120a",
+      "bytes": 168
+    },
+    {
       "path": "system/library/security/composition.py",
       "mode": "100644",
       "git_blob": "25aa7be09b6971cfaa92d68aa8bdf16ca4a674ce",
@@ -1766,8 +1952,26 @@
     {
       "path": "system/library/tool_dispatch.py",
       "mode": "100644",
-      "git_blob": "f380b274086747ef10c9dfbc3fc75909522ac85f",
-      "bytes": 4333
+      "git_blob": "c5120b77d5a4e83c926eeb9d296fbf0feebc538c",
+      "bytes": 4873
+    },
+    {
+      "path": "system/library/tools/README.md",
+      "mode": "100644",
+      "git_blob": "d052c9a819c07c543ba588a775a3c60dedd44c01",
+      "bytes": 170
+    },
+    {
+      "path": "system/library/views/alias_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "9e3bc2ffeb81315e811681d784ef1b93626a7415",
+      "bytes": 106
+    },
+    {
+      "path": "system/library/views/chat_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "80db423d546a6f109e4873a7853b1f53fb7301fa",
+      "bytes": 138
     },
     {
       "path": "system/library/views/cs/view.tmpl",
@@ -1782,11 +1986,106 @@
       "bytes": 118
     },
     {
+      "path": "system/library/views/layout_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "3db03145945760ff05de277edf5421d27d930573",
+      "bytes": 559
+    },
+    {
+      "path": "system/library/views/mcp_editor/site.tmpl",
+      "mode": "100644",
+      "git_blob": "08b04109ccf430a0bafc0ac02b49379090885131",
+      "bytes": 97
+    },
+    {
+      "path": "system/library/views/mcp_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "407840f645896939e1267611dbeca345b270a6a9",
+      "bytes": 232
+    },
+    {
       "path": "system/library/views/onboarding/view.tmpl",
       "mode": "100644",
       "git_blob": "87469aefd7620538d3fcb591fb8d50473e9f34b5",
       "bytes": 139
+    },
+    {
+      "path": "system/library/views/prompt_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "2a534ca17d147de850476b2bd82c51a0b6386be9",
+      "bytes": 247
+    },
+    {
+      "path": "system/library/views/role_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "b3470d7dafe5a4393398e557285531d6f6f31d00",
+      "bytes": 138
+    },
+    {
+      "path": "system/library/views/routine_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "a6a1a10d87d64e30c2cc46f3c562f7f024e7ffff",
+      "bytes": 252
+    },
+    {
+      "path": "system/library/views/studio/bindings.tmpl",
+      "mode": "100644",
+      "git_blob": "42f7a963f5da0e1ca5c17627f341e8a897516788",
+      "bytes": 265
+    },
+    {
+      "path": "system/library/views/studio/expanded.tmpl",
+      "mode": "100644",
+      "git_blob": "10ed99afb1f63b96c06b60d7095bb9717f044a8d",
+      "bytes": 639
+    },
+    {
+      "path": "system/library/views/studio/index.tmpl",
+      "mode": "100644",
+      "git_blob": "d43870dfa9975febbb96488512987b9ad6a90d29",
+      "bytes": 266
+    },
+    {
+      "path": "system/library/views/studio/workbench.tmpl",
+      "mode": "100644",
+      "git_blob": "7e6970073c7447ac7278b552b73a2805d2057924",
+      "bytes": 498
+    },
+    {
+      "path": "system/library/views/symbolic_memory/view.tmpl",
+      "mode": "100644",
+      "git_blob": "00fa8f53a09f797bfac55b2f608823334720a419",
+      "bytes": 249
+    },
+    {
+      "path": "system/library/views/tool_editor/site.tmpl",
+      "mode": "100644",
+      "git_blob": "28b213e703a7c45c4418c4305488a114ab5ad1d5",
+      "bytes": 100
+    },
+    {
+      "path": "system/library/views/tool_editor/view.tmpl",
+      "mode": "100644",
+      "git_blob": "ee2cd40f11e138219a1eada5df3bed67c64bf0c5",
+      "bytes": 237
+    },
+    {
+      "path": "system/library/web/authoring.css",
+      "mode": "100644",
+      "git_blob": "536bfc296497729d56849f6cc2fbac95f9ac5e79",
+      "bytes": 2728
+    },
+    {
+      "path": "system/library/web/authoring.js",
+      "mode": "100644",
+      "git_blob": "a8f1320c0b7c4a81d3e6ecc1a553f00e8fa013d7",
+      "bytes": 5252
+    },
+    {
+      "path": "system/library/web/definition_editor.js",
+      "mode": "100644",
+      "git_blob": "7cbe63c0db6f784e6d5824e9b9ec4fd9a0585d00",
+      "bytes": 12639
     }
-  ],
-  "notes": "Original file paths and licenses preserved. No runtime configuration, databases, credentials or binaries."
+  ]
 }

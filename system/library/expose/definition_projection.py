@@ -1,0 +1,446 @@
+# deps: ["HC.CS"]
+# libs: ["ERROR", "REST"]
+# target: CP
+"""Explicit trusted local authoring projection; no arbitrary remote CS or paths."""
+import json
+import os
+import stat
+import re
+import secrets
+from pathlib import Path
+from system.hc.cs.outcome import success
+from system.library.expose.rest import Rest
+from system.library.expose.rest_http_cp import LocalRESTBinding
+
+_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*\Z")
+_SEG = r"[A-Za-z0-9_-]+"
+_ADDRESS = {
+    "routine": re.compile(r"#R:(?!system(?:[.:]|$))" + _SEG + r"(?:[.:]" + _SEG + r")*\Z", re.I),
+    "prompt": re.compile(r"#P:(?!system(?:[.:]|$))" + _SEG + r"(?:[.:]" + _SEG + r")*\Z", re.I),
+    "tool": re.compile(r"#T:(?!system:)" + _SEG + ":" + _SEG + r"\Z", re.I),
+    "mcp": re.compile(r"#MCP:" + _SEG + ":" + _SEG + r"\Z"),
+    "memory": re.compile(r"\$" + _SEG + ":memory:" + _SEG + r"\Z"),
+    "chat": re.compile(r"#CHAT\Z"),
+    "role": re.compile(r"#ROLE\Z"),
+    "alias": re.compile(r"Q\Z"),
+    "layout": re.compile(r"[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.tmpl\Z"),
+}
+_COLLECTION_ROOTS = {
+    "routine": "#R", "prompt": "#P", "tool": "#T", "mcp": "#MCP",
+    "memory": "$studio:memory", "chat": "#CHAT", "role": "#ROLE", "alias": "Q",
+}
+for _mode, _root in _COLLECTION_ROOTS.items():
+    _ADDRESS[_mode] = re.compile("(?:" + _ADDRESS[_mode].pattern + ")|" + re.escape(_root) + r"\Z")
+_LIMIT = 32768
+_DEFAULTS = {"routine": "", "prompt": "", "tool": {}, "mcp": {"endpoint":"http://127.0.0.1:9999/mcp","tools":[]}, "memory": None}
+_HTML = b"""<!doctype html><html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIGMos Studio</title><link rel="stylesheet" href="/style/style.css">
+<link rel="stylesheet" href="/authoring.css"><link rel="stylesheet" href="/authoring-overrides.css"><script type="module" src="/authoring.js"></script>
+</head><body><main id="app"></main></body></html>"""
+
+
+def _encode(value):
+    return json.dumps(value, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
+
+
+def routine_name(name):
+    return (type(name) is str and 0 < len(name) <= 128 and
+            all(part and all(c.isascii() and (c.isalnum() or c in "_-") for c in part)
+                for part in name.split(".")))
+
+
+def routine_inventory(restricted):
+    """Existing CS navigation; exact native/library references, not filesystem scans."""
+    names = {}
+    for prefix in ("#R", "&"):
+        refs = restricted("ls " + prefix + "*").require_success().value
+        for ref in refs:
+            if type(ref) is not str or not ref.startswith("#R:" if prefix == "#R" else "&"):
+                continue
+            name = ref[3:] if prefix == "#R" else ref[1:]
+            if not all(routine_name(part) for part in name.split(":")):
+                continue
+            result = restricted("cat " + ref)
+            if not result.is_failure() and type(result.value) is list:
+                names[ref] = ref.casefold().startswith("#r:system:")
+                if len(names) > 512:
+                    raise ValueError("Routine inventory exceeds bounds")
+    installed = restricted("get $system.install:modules")
+    if installed.is_failure():
+        if installed.error.record["code"] != "STATE_MISSING":
+            installed.require_success()
+    else:
+        for record in installed.value.values():
+            for ref in (*record.get("runners", {}).values(), *record.get("routines", {})):
+                if ref in names:
+                    names[ref] = True
+    return names
+
+
+def routine_value(execute, raw):
+    if type(raw) is not str or len(raw.encode("utf-8")) > _LIMIT:
+        raise ValueError("Invalid routine text")
+    lines = raw.splitlines()
+    if not lines or any(not line.strip() or "\x00" in line for line in lines):
+        raise ValueError("One command per line required")
+    temp = "$definition_editor:routine:" + secrets.token_hex(16)
+    execute("set " + temp + " " + _encode(lines)).require_success()
+    try:
+        execute("run.validate " + temp).require_success()
+    finally:
+        execute("delete " + temp).require_success()
+    return lines
+
+
+_COLOR_TOKENS = frozenset(("page-bg","surface-bg","surface-raised-bg","text-primary","text-secondary",
+                           "text-muted","border-color","control-bg","control-bg-hover","control-fg",
+                           "control-border","accent-bg","accent-fg","status-info","focus-ring"))
+_SIZE_TOKENS = frozenset(("font-size-sm","font-size-md","font-size-lg","space-1","space-2","space-3",
+                          "space-4","space-6","space-8","radius-sm","radius-md","control-height"))
+
+
+def component_tokens(directory, module):
+    """Selected trusted package data, typed CSS values scoped to a single component."""
+    path = directory / "style/tokens.json"
+    if not os.path.lexists(path):
+        return ""
+    if path.parent.is_symlink() or path.is_symlink():
+        raise ValueError("Linked component style")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > 8192:
+            raise ValueError("Unsafe component tokens")
+        data = json.loads(stream.read(8193).decode("utf-8"))
+    if type(data) is not dict or set(data) - (_COLOR_TOKENS | _SIZE_TOKENS):
+        raise ValueError("Unselected component token")
+    rules = []
+    for key, value in sorted(data.items()):
+        valid = type(value) is str and (re.fullmatch(r"#[0-9a-fA-F]{6}", value) if key in _COLOR_TOKENS
+                                        else re.fullmatch(r"(?:[0-4](?:\.[0-9]{1,2})?)rem", value))
+        if not valid:
+            raise ValueError("Invalid component token value")
+        rules.append("--" + key + ":" + value + ";")
+    return '.authoring-page[data-module="' + module + '"]{' + "".join(rules) + "}\n"
+
+
+def tool_template(ref, target):
+    """Inactive draft only; Tool owner validates before publication."""
+    return {"kind":"AIGMOS_TOOL", "protocol":"AIGMOS_TOOL_V1", "version":1,
+            "id":ref[3:], "status":"inactive", "summary":"Read the selected symbol",
+            "handler":{"kind":"command_module","ref":"get","arguments":[{"literal":target}]},
+            "input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":False},
+            "output_schema":{"type":"string"}, "scope_contract":{"resources":[target]},
+            "effect_contract":{"effect_class":"read_only","confirmation_policy":"none_when_role_granted","dry_run_supported":True},
+            "permission_contract":{"permissions":["read"]},
+            "runtime_limits":{"timeout_ms":5000,"calls_per_minute":4,"concurrency":1,
+                              "max_payload_size":1024,"max_output_size":16384,"retry":"none"},
+            "audit_contract":{"required":True,"persistent":False}}
+
+
+class DefinitionProjection:
+    """One selected document per installed component. Only fixed CS heads;
+    request suffixes select existing declarations, never symbolic addresses.
+    """
+    def __init__(self, root, source, port, errors, execute, restricted, *, selected_layouts, public_assets, composition="studio", tool_commands=None, chat_target="#CHAT"):
+        self.root, self.source = Path(root), Path(source)
+        self.execute, self.restricted, self.errors = execute, restricted, errors
+        self.composition = composition
+        self.tool_commands = tool_commands
+        if chat_target not in ("#CHAT", "#BOT"):
+            raise ValueError("Invalid selected chat owner")
+        self.chat_target = chat_target
+        self.selected_layouts, self.public_assets = selected_layouts, public_assets
+        self.docs = {}
+        self._discovery_response = None
+        mapping = Rest("#", self.read, errors, self.write, self._responds,
+                       max_body_bytes=60000)
+        self.binding = LocalRESTBinding(mapping, port, public_assets=self.assets)
+
+    def assets(self):
+        layouts = self.selected_layouts(self.composition)
+        docs, pages, overrides = {}, [], []
+        for module, layout in layouts:
+            if not _NAME.fullmatch(module):
+                raise ValueError("Invalid selected component")
+            # Trusted package-definition file, never selected by a request.
+            directory = self.root / "library/metamodules" / module
+            path = directory / "web.json"
+            for part in (directory.parent.parent, directory.parent, directory, path):
+                if part.is_symlink():
+                    raise ValueError("Unsafe authoring package")
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, "rb") as stream:
+                info = os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > 4096:
+                    raise ValueError("Unsafe authoring declaration")
+                raw = stream.read(4097)
+            if len(raw) > 4096:
+                raise ValueError("Authoring declaration too large")
+            spec = json.loads(raw.decode("utf-8"))
+            if (type(spec) is not dict or set(spec) != {"title","mode","target","body"}
+                    or spec["mode"] not in _ADDRESS or type(spec["target"]) is not str
+                    or not _ADDRESS[spec["mode"]].fullmatch(spec["target"])
+                    or type(spec["title"]) is not str or not 1 <= len(spec["title"]) <= 80
+                    or type(spec["body"]) is not str):
+                raise ValueError("Invalid authoring declaration")
+            if spec["mode"] == "chat":
+                spec["target"] = self.chat_target
+            elif spec["mode"] == "memory" and spec["target"] == "$studio:memory" and self.chat_target == "#BOT":
+                spec["target"] = "#BOT:SM"
+            ids = []
+            def visit(node):
+                if node["type"] == "panel":
+                    ids.append(node["id"])
+                for child in node.get("children", node.get("cells", [])):
+                    visit(child)
+            visit(layout)
+            if spec["body"] not in ids:
+                raise ValueError("Unselected authoring panel")
+            docs[module] = spec
+            overrides.append(component_tokens(directory, module))
+            pages.append({"id": module, **spec, "layout": layout, "panels": ids})
+        if not pages:
+            raise ValueError("No selected authoring documents")
+        payload = _encode(pages)
+        data = ("export default JSON.parse(" + _encode(payload) + ");\n").encode("ascii")
+        web = self.source / "system/library/web"
+        result = self.public_assets(self.source, {
+            "/": ("text/html; charset=utf-8", _HTML),
+            "/authoring.js": ("text/javascript; charset=utf-8", (web / "authoring.js").read_bytes()),
+            "/authoring.css": ("text/css; charset=utf-8", (web / "authoring.css").read_bytes()),
+            "/authoring-overrides.css": ("text/css; charset=utf-8", "".join(overrides).encode("ascii")),
+            "/authoring-data.js": ("text/javascript; charset=utf-8", data),
+        })
+        self.docs = docs
+        return result
+
+    def _doc(self, address, prefix):
+        if not address.startswith(prefix):
+            self.errors.fail("EXP_MISSING", "Unselected authoring route", "WEBENGINE")
+        key = address[len(prefix):]
+        if key not in self.docs:
+            self.errors.fail("EXP_MISSING", "Unselected authoring route", "WEBENGINE")
+        return self.docs[key]
+
+    @staticmethod
+    def _collection_name(mode, name):
+        if type(name) is not str or len(name) > 256:
+            return False
+        if mode == "routine":
+            if name.startswith("#R:"):
+                return all(routine_name(part) for part in name[3:].split(":"))
+            return name.startswith("&") and routine_name(name[1:]) and "-" not in name
+        leaf = _SEG + (r"(?:\." + _SEG + r")*" if mode == "prompt" else "")
+        if not re.fullmatch(_SEG + r"(?::" + _SEG + r")*:" + leaf, name) and not re.fullmatch(leaf, name):
+            return False
+        if mode in ("chat", "alias", "memory"):
+            return ":" not in name and len(name) <= 64
+        if mode in ("tool", "mcp") and name.count(":") != 1:
+            return False
+        return True
+
+    @staticmethod
+    def _readonly(mode, name):
+        return mode in ("role", "routine", "prompt", "tool") and re.split(r"[:.]", name)[0].casefold() == "system"
+
+    def _root(self, mode):
+        if mode == "chat":
+            return self.chat_target
+        if mode == "memory" and self.chat_target == "#BOT":
+            return "#BOT:SM"
+        return _COLLECTION_ROOTS.get(mode)
+
+    def _name_allowed(self, mode, name):
+        if mode == "memory" and self.chat_target == "#BOT":
+            return (name == "#" or (type(name) is str and len(name) <= 256
+                    and re.fullmatch(_SEG + r"(?::" + _SEG + r")*", name) is not None
+                    and all(len(part) <= 64 for part in name.split(":"))))
+        return (self._collection_name(mode, name) and not
+                (mode == "chat" and self.chat_target == "#BOT" and
+                 name.casefold() in ("system", "q", "sm")))
+
+    def _collection(self, address, prefix):
+        base, _, suffix = address.rpartition(":")
+        if not base.startswith(prefix):
+            return None
+        spec = self._doc(base, prefix)
+        if spec["target"] != self._root(spec["mode"]):
+            return None
+        if suffix == "list":
+            return spec, None
+        if not suffix.startswith("item-") or len(suffix) > 517:
+            raise ValueError("Invalid collection selection")
+        name = bytes.fromhex(suffix[5:]).decode("ascii")
+        if name.encode("ascii").hex() != suffix[5:] or not self._name_allowed(spec["mode"], name):
+            raise ValueError("Invalid definition name")
+        return spec, name
+
+    @staticmethod
+    def _item_target(spec, name):
+        if spec["mode"] == "memory" and spec["target"] == "#BOT:SM" and name == "#":
+            return spec["target"]
+        return spec["target"] + ":" + name
+
+    def _discover_target(self, address, prefix):
+        base = address[:-9]
+        if ":item-" in base:
+            spec, name = self._collection(base, prefix)
+            if spec["mode"] != "mcp" or name is None:
+                raise ValueError("Unselected discovery")
+            return spec["target"] + ":" + name
+        spec = self._doc(base, prefix)
+        if spec["mode"] != "mcp" or spec["target"] == "#MCP":
+            raise ValueError("Unselected discovery")
+        return spec["target"]
+
+    def _responds(self, address):
+        if address.endswith(":discover"):
+            self._discover_target(address, "?REST:document:")
+            return True
+        return False
+
+    def _routine_value(self, value):
+        return routine_value(self.execute, value)
+
+    def read(self, address):
+        if address.endswith(":commands"):
+            spec = self._doc(address[:-9], "?REST:document:")
+            if spec["mode"] != "tool" or not callable(self.tool_commands):
+                raise ValueError("Unselected command inventory")
+            return success(self.tool_commands())
+        if address.endswith(":discover"):
+            self._discover_target(address, "?REST:document:")
+            payload, self._discovery_response = self._discovery_response, None
+            if payload is None or payload[0] != address:
+                self.errors.fail("EXP_MISSING", "No current discovery response", "WEBENGINE")
+            return success(payload[1])
+        if ":item-" in address and ":models-" in address:
+            base, provider = address.rsplit(":models-", 1)
+            spec, name = self._collection(base, "?REST:document:")
+            rows = self.restricted("q.aliases").require_success().value
+            if spec["mode"] != "alias" or name not in rows or not re.fullmatch(_SEG, provider):
+                raise ValueError("Unselected model catalog")
+            return self.restricted("q.alias.models " + provider)
+        if address.endswith(":list") or ":item-" in address:
+            selected = self._collection(address, "?REST:document:")
+            if selected is None:
+                raise ValueError("Unselected definition collection")
+            spec, name = selected
+            target, mode = spec["target"], spec["mode"]
+            if mode == "alias":
+                rows = self.restricted("q.aliases").require_success().value
+                if name is None:
+                    return success(sorted(rows))
+                row = rows[name]
+                return success({key: row[key] for key in ("provider", "model", "digest", "num_ctx", "max_tokens",
+                                                          "temperature", "top_p", "presence_penalty") if key in row})
+            if mode == "routine":
+                inventory = routine_inventory(self.restricted)
+                if name is None:
+                    return success([{"name": ref, "read_only": readonly} for ref, readonly in sorted(inventory.items())])
+                if name not in inventory:
+                    return success("")
+                return success("\n".join(self.restricted("cat " + name).require_success().value) + "\n")
+            if name is None:
+                refs = self.restricted("ls " + target + "*").require_success().value
+                prefix = target + ":"
+                entries = [{"name": ref[len(prefix):], "read_only": self._readonly(mode, ref[len(prefix):])}
+                           for ref in refs if type(ref) is str and ref.startswith(prefix)
+                           and self._name_allowed(mode, ref[len(prefix):])]
+                if mode == "memory" and target == "#BOT:SM":
+                    entries.insert(0, {"name": "#", "read_only": False})
+                return success(entries)
+            result = self.restricted("cat " + self._item_target(spec, name))
+            if result.is_failure() and result.error.record["code"] == "STATE_MISSING":
+                if mode == "chat":
+                    return success({"alias":"default", "root":("#BOT:" if target == "#BOT" else "$Q:")+name, "input":"$"+name+":input",
+                                    "role":"#ROLE:system:jeeves", "prompt_scope":"#P:"+name,
+                                    "tool_scope":"#T:"+name, "mcp_scope":"#MCP:"+name})
+                if mode == "role":
+                    return success({"kind":"role", "protocol":"AIGMOS_ROLE_V1", "version":1,
+                                    "role_id":name.split(":")[-1], "system_prompt":"You are a helpful assistant."})
+                if mode == "tool":
+                    return success(tool_template(target + ":" + name, "$studio:memory:architecture"))
+                return success(_DEFAULTS[mode])
+            if mode == "routine" and not result.is_failure():
+                if type(result.value) is not list:
+                    raise ValueError("Routine list required")
+                return success("\n".join(result.value) + "\n")
+            return result
+        spec = self._doc(address, "?REST:document:")
+        mode, target = spec["mode"], spec["target"]
+        if target == self._root(mode):
+            raise ValueError("Select an exact collection item")
+        if mode == "layout":
+            draft = "$studio:drafts:" + target.replace("/", ":")
+            result = self.restricted("cat " + draft)
+            if result.is_failure() and result.error.record["code"] == "STATE_MISSING":
+                result = self.restricted("site.open " + target).require_success()
+                return success(result.value["draft"]["raw"])
+            return result
+        result = self.restricted("cat " + target)
+        if result.is_failure() and result.error.record["code"] == "STATE_MISSING":
+            return success(_DEFAULTS[mode])
+        if mode == "routine" and not result.is_failure():
+            return success("\n".join(result.value) + "\n")
+        return result
+
+    def write(self, address, value):
+        if address.endswith(":discover"):
+            target = self._discover_target(address, "#REST:document:")
+            if value != {}:
+                raise ValueError("Unselected discovery operation")
+            self._discovery_response = None
+            result = self.execute("mcp.discover " + target).require_success()
+            self._discovery_response = ("?" + address[1:], result.value)
+            return success()
+        if ":item-" in address:
+            removing = address.endswith(":delete")
+            selected = self._collection(address[:-7] if removing else address, "#REST:document:")
+            if selected is None:
+                raise ValueError("Unselected definition collection")
+            spec, name = selected
+            mode = spec["mode"]
+            if name is None or len(_encode(value)) > _LIMIT or self._readonly(mode, name):
+                raise ValueError("Invalid writable definition")
+            target = self._item_target(spec, name)
+            if mode == "routine":
+                inventory = routine_inventory(self.restricted)
+                if inventory.get(name, False) or name.casefold().startswith("#r:system:"):
+                    raise ValueError("Read-only installed routine")
+                if removing and name not in inventory:
+                    raise ValueError("Unselected routine")
+                target = name
+            if removing:
+                if mode == "alias" or value != {}:
+                    raise ValueError("Invalid deletion")
+                return self.execute("delete " + target)
+            if mode == "alias":
+                if type(value) is not dict:
+                    raise ValueError("Alias selection must be an object")
+                return self.execute("q.alias " + _encode({"alias":name, "selection":value}))
+            if mode == "routine":
+                value = self._routine_value(value)
+            elif mode == "prompt" and type(value) is not str:
+                raise ValueError("Prompt must be text")
+            elif mode in ("role", "chat", "tool", "mcp") and type(value) is not dict:
+                raise ValueError("Object definition required")
+            return self.execute("set " + target + " " + _encode(value))
+        spec = self._doc(address, "#REST:document:")
+        mode, target = spec["mode"], spec["target"]
+        if target == self._root(mode):
+            raise ValueError("Select an exact collection item")
+        if len(_encode(value)) > 60000 or (type(value) is str and len(value.encode("utf-8")) > _LIMIT):
+            raise ValueError("Authoring document too large")
+        if mode in ("routine", "prompt", "layout") and type(value) is not str:
+            raise ValueError("Text document required")
+        if mode == "layout":
+            return self.execute("site.save " + _encode({"path": target, "raw": value}))
+        if mode == "routine":
+            value = self._routine_value(value)
+        if mode in ("tool", "mcp"):
+            if type(value) is not dict:
+                raise ValueError("Object definition required")
+        return self.execute("set " + target + " " + _encode(value))

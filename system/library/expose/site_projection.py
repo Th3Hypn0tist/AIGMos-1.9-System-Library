@@ -1,0 +1,619 @@
+# deps: ["HC.CS"]
+# libs: ["ERROR", "REST"]
+# target: CP
+"""One trusted local SITE projection using the existing WebEngine/REST transport.
+
+Only approved panel capabilities leave the host; no browser-selected CS,
+arbitrary addresses, role pins or provider configuration. Definition names
+are restricted to the opted-in chat's own scopes. Model selection is limited
+to the selected local chat and its installed provider inventory. No access
+when AC is selected.
+"""
+import json
+import hashlib
+from system.hc.cs.outcome import PendingOutcome, success
+from system.hc.cs.parser import is_hierarchical_name
+from system.library.expose.definition_projection import routine_inventory, routine_name, routine_value, tool_template
+from system.library.expose.rest import Rest
+from system.library.expose.rest_http_cp import ShareableRESTBinding
+
+
+class SiteProjection:
+    def __init__(self, port, errors, execute, restricted, select, assets, chats, jobs, sharing=None, models=None,
+                 model_profile=None, model_select=None, provider_specs=None, definitions_enabled=False,
+                 queue_profiles=None, tool_commands=None, *, site_identity=None):
+        self.errors, self.execute, self.restricted = errors, execute, restricted
+        self.select, self.assets, self._chats, self.jobs = select, assets, chats, jobs
+        self.site_identity = site_identity
+        self.runtime_chats = callable(chats)
+        self.routes = {}
+        self.symbols = {}
+        self.export_routes = set()
+        self.selectable_routes = set()
+        self._cs_response = None
+        self.metrics = {}
+        self.models = models
+        self.model_profile, self.model_select = model_profile, model_select
+        self.provider_specs = {name: dict(row) for name, row in (provider_specs or {}).items()}
+        self.definitions_enabled = definitions_enabled is True
+        self.queue_profiles = queue_profiles
+        self.tool_commands = tool_commands
+        self._discovery_response = None
+        self.binding = ShareableRESTBinding(Rest("#", self.read, errors, self.write,
+            self._responds, max_body_bytes=65536), port, self.project, sharing or {})
+
+    @property
+    def chats(self):
+        return self._chats() if self.runtime_chats else self._chats
+
+    def _chat_identity(self, attrs):
+        if not self.runtime_chats:
+            return attrs.get("alias")
+        # Old SITE alias attributes select that site's stable instance, not
+        # every instance using the same queue. Explicit instance overrides
+        # are admitted only through the trusted local projection.
+        if "instance" in attrs:
+            return attrs["instance"]
+        return self.site_identity
+
+    def project(self):
+        site, specs = self.select()
+        routes, projectors, symbols, export_routes, selectable = {}, {}, {}, set(), set()
+        for page, panels in specs.items():
+            projectors[page] = {}
+            for kind, panel, attrs in panels:
+                def route_id():
+                    if not self.runtime_chats:
+                        return str(len(routes))
+                    identity = json.dumps([page, panel, kind, attrs, self.site_identity], sort_keys=True)
+                    route = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
+                    if "alias" in attrs:
+                        selectable.add(route)
+                    return route
+                if kind in ("cs", "symbolviewer"):
+                    if self.binding.declared_endpoint().get("visibility") not in ("local", "lan"):
+                        continue
+                    target = route_id()
+                    if kind == "cs" and not attrs:
+                        alias = None
+                    elif kind == "symbolviewer" and set(attrs) == {"symbol"}:
+                        ref = attrs["symbol"]
+                        if not ref.startswith(("#", "$", "&")) or any(c.isspace() for c in ref):
+                            raise ValueError("Invalid selected symbol")
+                        if (ref == "#BOT:SM" and self.runtime_chats and not
+                                any(row.get("root", "").startswith("#BOT:") for row in self.chats.values())):
+                            continue
+                        alias = None
+                        symbols[target] = ref
+                    elif set(attrs) in ({"alias"}, {"instance"}) and self._chat_identity(attrs) in self.chats:
+                        alias = self._chat_identity(attrs)
+                        if kind == "symbolviewer":
+                            symbols[target] = self.chats[alias]["history"]
+                    else:
+                        raise ValueError("Unselected SITE panel")
+                    routes[target] = (alias, kind)
+                    projectors[page][panel] = {"kind":kind,"route":target,
+                        "role":self.chats[alias]["label"] if alias is not None else None,
+                        "chat":alias is not None}
+                    if kind == "cs" and alias is not None:
+                        projectors[page][panel]["prompt_selector"] = bool(self.chats[alias].get("prompt_scope"))
+                    continue
+                if kind == "chat_actions":
+                    if (set(attrs) not in ({"alias"}, {"alias", "export"}, {"instance"}, {"instance", "export"})
+                            or self._chat_identity(attrs) not in self.chats
+                            or ("export" in attrs and attrs["export"] != "true")):
+                        raise ValueError("Invalid selected chat actions")
+                    if self.binding.declared_endpoint().get("visibility") not in ("local", "lan"):
+                        continue
+                    target = route_id()
+                    routes[target] = (self._chat_identity(attrs), kind)
+                    if attrs.get("export") == "true":
+                        export_routes.add(target)
+                    projectors[page][panel] = {"kind":kind, "route":target,
+                        "export":target in export_routes, "actions":[]}
+                    continue
+                if kind not in ("chat", "chat_settings", "provider_alias", "tool_editor", "mcp_editor",
+                                "prompt_editor", "context_meter", "chat_navigation", "routine_editor"):
+                    continue
+                if set(attrs) not in ({"alias"}, {"instance"}) or self._chat_identity(attrs) not in self.chats:
+                    raise ValueError("Unselected SITE projector")
+                alias = self._chat_identity(attrs)
+                target = route_id()
+                routes[target] = (alias, kind)
+                if kind in ("context_meter", "chat_navigation", "prompt_editor", "routine_editor"):
+                    if self.binding.declared_endpoint().get("visibility") not in ("local", "lan"):
+                        continue
+                    if kind == "prompt_editor" and not self.chats[alias].get("prompt_scope"):
+                        continue
+                    if kind == "routine_editor" and not self.definitions_enabled:
+                        continue
+                    projectors[page][panel] = {"kind":kind, "route":target,
+                                               "role":self.chats[alias]["label"]}
+                    continue
+                if kind == "provider_alias":
+                    if self.binding.declared_endpoint().get("visibility") not in ("local", "lan"):
+                        continue
+                    if not self.provider_specs:
+                        raise ValueError("Unselected provider editor")
+                    projectors[page][panel] = {"kind": kind, "route": target,
+                                               "queue_aliases": callable(self.queue_profiles)}
+                    continue
+                if kind in ("tool_editor", "mcp_editor"):
+                    mode = kind.split("_", 1)[0]
+                    if self._definition_allowed(alias, mode):
+                        projectors[page][panel] = {"kind": kind, "route": target,
+                                                   "command_choices": mode == "tool" and callable(self.tool_commands)}
+                    continue
+                projectors[page][panel] = {"kind": kind, "role": self.chats[alias]["label"], "route": target,
+                                           "definition_editors": [],
+                                           "prompts": False,
+                                           "model_selector": all(callable(fn) for fn in
+                                               (self.models, self.model_profile, self.model_select)),
+                                           "provider_editor": False}
+        # Navigation only: advertise actual projected panels for the same
+        # selected chat, not every installed definition or a tool grant.
+        kinds = {"chat_settings", "prompt_editor", "provider_alias", "tool_editor",
+                 "mcp_editor", "routine_editor", "context_meter"}
+        for panels in projectors.values():
+            for spec in panels.values():
+                if spec["kind"] != "chat_actions":
+                    continue
+                alias = routes[spec["route"]][0]
+                spec["actions"] = [
+                    {"kind": target["kind"], "page": page, "panel": panel}
+                    for page, selected in projectors.items()
+                    for panel, target in selected.items()
+                    if target["kind"] in kinds and routes[target["route"]][0] == alias
+                ]
+        admitted = {spec["route"] for panels in projectors.values() for spec in panels.values()}
+        routes = {route: value for route, value in routes.items() if route in admitted}
+        if self.runtime_chats and self.binding.declared_endpoint().get("visibility") in ("local", "lan"):
+            for panels in projectors.values():
+                for spec in panels.values():
+                    if routes[spec["route"]][0] is not None and spec["route"] in selectable:
+                        spec["instance_selection"] = True
+        self.routes = routes
+        self.symbols = {route: value for route, value in symbols.items() if route in admitted}
+        self.export_routes = export_routes.intersection(admitted)
+        self.selectable_routes = selectable.intersection(admitted)
+        return self.assets(site, projectors)
+
+    def _select(self, address, prefix, operations):
+        if address.startswith(prefix):
+            parts = address[len(prefix):].split(":")
+            route, separator, requested = parts[0].partition(".")
+            if len(parts) == 2 and route in self.routes and parts[1] in operations:
+                alias, kind = self.routes[route]
+                if separator:
+                    if (not self.runtime_chats or route not in self.selectable_routes or alias is None or requested not in self.chats
+                            or self.binding.declared_endpoint().get("visibility") not in ("local", "lan")):
+                        self.errors.fail("EXP_MISSING", "Unselected chat instance", "WEBENGINE")
+                    alias = requested
+                if alias is not None and (alias not in self.chats or
+                        self.runtime_chats and self.binding.declared_endpoint().get("visibility") not in ("local", "lan")):
+                    self.errors.fail("EXP_MISSING", "Unselected chat instance", "WEBENGINE")
+                if kind == "cs" and self.binding.declared_endpoint().get("visibility") in ("local", "lan"):
+                    operation = parts[1]
+                    if operation == "execute":
+                        return alias, operation
+                    if alias is not None:
+                        if (prefix == "#REST:panel:" and operation == "send" or
+                                prefix == "?REST:panel:" and operation == "status"):
+                            return alias, operation
+                        if self.chats[alias].get("prompt_scope") and (
+                                prefix == "?REST:panel:" and operation == "prompts" or
+                                prefix == "#REST:panel:" and operation == "prompt_bind"):
+                            return alias, operation
+                if kind == "symbolviewer" and prefix == "?REST:panel:" and parts[1] == "symbol" and self.binding.declared_endpoint().get("visibility") in ("local", "lan"):
+                    return alias, parts[1]
+                local = self.binding.declared_endpoint().get("visibility") in ("local", "lan")
+                operation = parts[1]
+                if (local and kind == "provider_alias" and prefix == "?REST:panel:"
+                        and callable(self.queue_profiles)
+                        and (operation == "queue_aliases" or operation.startswith("alias-models-"))):
+                    return alias, operation
+                if (local and kind == "chat_actions" and prefix == "?REST:panel:"
+                        and operation == "history" and route in self.export_routes):
+                    return alias, operation
+                if kind == "chat_settings" and operation in ("status", "context", "model"):
+                    return alias, operation
+                if local and kind == "chat_settings" and operation == "providers":
+                    return alias, operation
+                if local and kind == "chat_settings" and operation == "model_select":
+                    return alias, operation
+                if local and kind == "chat_settings" and operation.startswith(("models-", "catalog-")):
+                    return alias, operation
+                if local and kind == "context_meter" and prefix == "?REST:panel:" and operation in ("status", "context"):
+                    return alias, operation
+                if local and kind == "chat_navigation" and prefix == "?REST:panel:" and operation == "chats":
+                    return alias, operation
+                if local and kind == "prompt_editor" and (operation == "prompts" or operation.startswith(("prompt-", "prompt_"))):
+                    return alias, operation
+                if local and kind == "routine_editor" and self.definitions_enabled and (operation == "routines" or operation.startswith(("routine-", "routine_"))):
+                    return alias, operation
+                if (kind == "chat" and (local or operation in ("history", "status", "context", "model", "send")) and operation not in ("execute", "symbol")) or (local and kind == "provider_alias" and prefix == "?REST:panel:" and parts[1] == "providers"):
+                    return alias, parts[1]
+                if local and kind in ("tool_editor", "mcp_editor"):
+                    mode = kind.split("_", 1)[0]
+                    if (self._definition_allowed(alias, mode)
+                            and (parts[1] == mode + "s" or parts[1].startswith((mode + "-", mode + "_")))):
+                        return alias, parts[1]
+        self.errors.fail("EXP_MISSING", "Unselected SITE panel route", "WEBENGINE")
+
+    def _responds(self, address):
+        if address.endswith(":execute"):
+            self._select(address, "?REST:panel:", ("execute",))
+            return True
+        if not address.endswith(":mcp_discover"):
+            return False
+        alias, _ = self._select(address, "?REST:panel:", ("mcp_discover",))
+        return self._definition_allowed(alias, "mcp")
+
+    def _status(self, alias):
+        job = self.jobs.get(alias)
+        if job is None:
+            return "ready"
+        result = job.poll()
+        if result is None:
+            return "pending"
+        if result.is_failure():
+            return "error: " + result.error.record["code"]
+        self.metrics[alias] = result.value.get("context")
+        return "complete"
+
+    def _prompt_ref(self, alias, name, mutable=False):
+        scope = self.chats[alias].get("prompt_scope")
+        if not scope:
+            raise ValueError("Unselected prompt editor")
+        if name == "system.development" and not mutable:
+            return "#P:system:development"
+        if not is_hierarchical_name(name):
+            raise ValueError("Invalid owned prompt name")
+        return scope + ":" + name
+
+    def _prompt_names(self, alias):
+        scope = self.chats[alias]["prompt_scope"]
+        refs = self.restricted("ls " + scope + "*").require_success().value
+        if type(refs) not in (list, tuple):
+            raise ValueError("Invalid prompt inventory")
+        prefix = scope + ":"
+        return [ref[len(prefix):] for ref in refs
+                if type(ref) is str and ref.startswith(prefix) and is_hierarchical_name(ref[len(prefix):])]
+
+    def _definition_allowed(self, alias, mode):
+        return (self.definitions_enabled and mode in ("tool", "mcp")
+                and self.binding.declared_endpoint().get("visibility") in ("local", "lan")
+                and bool(self.chats[alias].get(mode + "_scope")))
+
+    @staticmethod
+    def _definition_name(mode, name):
+        return is_hierarchical_name(name) and (mode == "tool" or ":" not in name)
+
+    def _definition_ref(self, alias, mode, name):
+        if not self._definition_allowed(alias, mode) or not self._definition_name(mode, name):
+            raise ValueError("Unselected owned definition")
+        return self.chats[alias][mode + "_scope"] + ":" + name
+
+    def _definition_names(self, alias, mode):
+        if not self._definition_allowed(alias, mode):
+            raise ValueError("Unselected definition editor")
+        scope = self.chats[alias][mode + "_scope"]
+        # Canonical STATE leaf enumeration, not a physical directory walk.
+        # Filter exact namespace boundary: a similarly named sibling is not owned.
+        refs = self.restricted("ls " + scope + "*").require_success().value
+        if type(refs) not in (list, tuple):
+            raise ValueError("Invalid definition inventory")
+        prefix = scope + ":"
+        return [ref[len(prefix):] for ref in refs
+                if type(ref) is str and ref.startswith(prefix)
+                and self._definition_name(mode, ref[len(prefix):])]
+
+    def _definition_read(self, alias, mode, name):
+        ref = self._definition_ref(alias, mode, name)
+        outcome = self.restricted("cat " + ref)
+        if not outcome.is_failure() or outcome.error.record["code"] != "STATE_MISSING":
+            return outcome
+        if mode == "mcp":
+            return success({"endpoint": "http://127.0.0.1:9999/mcp", "tools": []})
+        target = self.chats[alias]["input"]
+        return success(tool_template(ref, target))
+
+    def _definition_write(self, alias, mode, verb, value):
+        if not self.runtime_chats and self._status(alias) == "pending":
+            raise ValueError("Chat turn pending")
+        if verb == "save":
+            if type(value) is not dict or set(value) != {"name", "definition"} or type(value["definition"]) is not dict:
+                raise ValueError("Object definition required")
+            ref = self._definition_ref(alias, mode, value["name"])
+            return self.execute("set " + ref + " " + json.dumps(value["definition"],
+                                                               ensure_ascii=True, allow_nan=False))
+        ref = self._definition_ref(alias, mode, value)
+        if verb == "discover" and mode == "mcp":
+            self._discovery_response = None
+            result = self.execute("mcp.discover " + ref).require_success()
+            self._discovery_response = (alias, result.value)
+            return success()
+        if verb == "delete":
+            # These are inert owned definitions; no local model grants are selected.
+            return self.execute("delete " + ref)
+        raise ValueError("Unselected definition operation")
+
+    def _model_catalog(self, provider):
+        if not callable(self.models):
+            raise ValueError("Unselected model inventory")
+        if self.provider_specs:
+            if provider not in self.provider_specs:
+                raise ValueError("Unselected provider alias")
+            rows = self.models(provider)
+        else:
+            rows = self.models()
+        # Old adapter fixtures may return name/digest pairs without metadata.
+        # Only allowlisted display fields cross the selected SITE boundary.
+        catalog = {}
+        for name, digest in rows:
+            raw = rows.get((name, digest), {}) if type(rows) is dict else {}
+            row = {"name": name}
+            for key in ("parameter_size", "quantization", "family"):
+                value = raw.get(key)
+                if type(value) is str and value:
+                    row[key] = value
+            size = raw.get("size_bytes")
+            if type(size) is int and size >= 0:
+                row["size_bytes"] = size
+            catalog[name] = row
+        return [catalog[name] for name in sorted(catalog)]
+
+    def _models(self, provider):
+        return [row["name"] for row in self._model_catalog(provider)]
+
+    def _routine_inventory(self):
+        return routine_inventory(self.restricted)
+
+    @staticmethod
+    def _routine_name(name):
+        return routine_name(name)
+
+    def _routine_read(self, operation):
+        inventory = self._routine_inventory()
+        if operation == "routines":
+            return success([{"name": ref, "read_only": readonly, "key": ref.encode("ascii").hex()}
+                            for ref, readonly in sorted(inventory.items())])
+        # Resolve only a current selected inventory entry; never raw browser CS.
+        encoded = operation[len("routine-"):]
+        ref = next((name for name in inventory if name.encode("ascii").hex() == encoded), None)
+        if ref is None:
+            raise ValueError("Unselected routine")
+        return self.restricted("cat " + ref)
+
+    def _routine_write(self, value):
+        if type(value) is not dict or set(value) != {"name", "text"} or type(value["text"]) is not str:
+            raise ValueError("Invalid routine document")
+        name, raw = value["name"], value["text"]
+        inventory = self._routine_inventory()
+        if type(name) is not str:
+            raise ValueError("Invalid routine name")
+        if name in inventory:
+            if inventory[name]:
+                raise ValueError("System or admitted runner source is read-only; explicit migration required")
+            ref = name
+        elif name.startswith("&") and self._routine_name(name[1:]) and "-" not in name:
+            ref = name
+        else:
+            raise ValueError("New routine requires &name")
+        lines = routine_value(self.execute, raw)
+        return self.execute("set " + ref + " " + json.dumps(lines))
+
+    def _routine_delete(self, name):
+        inventory = self._routine_inventory()
+        if type(name) is not str or name not in inventory or inventory[name]:
+            raise ValueError("Unselected or read-only routine")
+        return self.execute("delete " + name)
+
+    def read(self, address):
+        operation = address.rsplit(":", 1)[-1]
+        if operation == "chats":
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            if self.runtime_chats:
+                return success([{"id": identity, "label": identity, "active": identity == alias}
+                                for identity in sorted(self.chats)])
+            return success([{"label": self.chats[alias]["label"], "active": True}])
+        if operation == "routines" or operation.startswith("routine-"):
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            return self._routine_read(operation)
+        if operation == "symbol":
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            ref = self.chats[alias]["history"] if alias is not None else self.symbols[address.split(":")[-2]]
+            return self.restricted("cat " + ref)
+        if operation == "execute":
+            self._select(address, "?REST:panel:", (operation,))
+            response, self._cs_response = self._cs_response, None
+            if response is None or response[0] != address:
+                self.errors.fail("EXP_MISSING", "No current CS response", "WEBENGINE")
+            return success(response[1])
+        if operation == "mcp_discover":
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            payload, self._discovery_response = self._discovery_response, None
+            if (not self._definition_allowed(alias, "mcp") or payload is None or payload[0] != alias):
+                self.errors.fail("EXP_MISSING", "No current discovery response", "WEBENGINE")
+            return success(payload[1])
+        if operation == "tool_commands":
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            if not self._definition_allowed(alias, "tool") or not callable(self.tool_commands):
+                raise ValueError("Unselected tool command inventory")
+            return success(self.tool_commands())
+        for mode in ("tool", "mcp"):
+            if operation == mode + "s":
+                alias, _ = self._select(address, "?REST:panel:", (operation,))
+                return success(self._definition_names(alias, mode))
+            if operation.startswith(mode + "-"):
+                alias, _ = self._select(address, "?REST:panel:", (operation,))
+                name = operation[len(mode) + 1:]
+                # Dots are transport separators only; Tool V1 segments forbid dots.
+                if mode == "tool":
+                    name = name.replace(".", ":")
+                return self._definition_read(alias, mode, name)
+        if operation == "queue_aliases":
+            self._select(address, "?REST:panel:", (operation,))
+            profiles = self.queue_profiles()
+            return success([{"alias": name, **{key: row[key] for key in
+                            ("provider", "model", "num_ctx", "max_tokens")}}
+                            for name, row in sorted(profiles.items())])
+        if operation.startswith("alias-models-"):
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            if not self.runtime_chats and self._status(alias) == "pending":
+                raise ValueError("Chat busy")
+            provider = operation[len("alias-models-"):]
+            if provider not in self.provider_specs:
+                raise ValueError("Unselected provider alias")
+            return success(self._models(provider))
+        if operation.startswith(("models-", "catalog-")):
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            if not self.runtime_chats and self._status(alias) == "pending":
+                raise ValueError("Chat busy")
+            provider = operation.split("-", 1)[1]
+            if not self.provider_specs or provider not in self.provider_specs:
+                raise ValueError("Unselected provider alias")
+            return success(self._model_catalog(provider) if operation.startswith("catalog-") else self._models(provider))
+        if operation.startswith(("prompt-", "prompt_read-")):
+            alias, _ = self._select(address, "?REST:panel:", (operation,))
+            if operation.startswith("prompt_read-"):
+                try:
+                    key = operation[len("prompt_read-"):]
+                    name = bytes.fromhex(key).decode("ascii")
+                    if name.encode("ascii").hex() != key:
+                        raise ValueError("Noncanonical prompt key")
+                except (ValueError, UnicodeError):
+                    raise ValueError("Invalid prompt key")
+            else:
+                name = operation[7:]
+            return self.restricted("cat " + self._prompt_ref(alias, name))
+        alias, operation = self._select(address, "?REST:panel:", ("history", "status", "context", "prompts", "model", "providers"))
+        if operation == "providers":
+            if not self.provider_specs:
+                raise ValueError("Unselected provider editor")
+            return success([dict(row, alias=name) for name, row in sorted(self.provider_specs.items())])
+        if operation == "model":
+            if not all(callable(fn) for fn in (self.models, self.model_profile, self.model_select)):
+                raise ValueError("Unselected model selector")
+            if not self.runtime_chats and self._status(alias) == "pending":
+                raise ValueError("Chat busy")
+            profile = self.model_profile(alias)
+            try:
+                catalog = self._model_catalog(profile["provider"])
+                available = True
+            except Exception:
+                catalog, available = [], False
+            return success({"provider": profile["provider"], "model": profile["model"],
+                            "models": [row["name"] for row in catalog], "catalog": catalog,
+                            "providers": sorted(self.provider_specs) or [profile["provider"]],
+                            "inventory_available": available,
+                            "capacity": profile["num_ctx"], "max_tokens": profile["max_tokens"],
+                            "sampling": {key: profile.get(key) for key in ("temperature", "top_p")},
+                            "presence_penalty": profile.get("presence_penalty", 0)})
+        if operation == "prompts":
+            chat = self.chats[alias]
+            if not chat.get("prompt_scope"):
+                raise ValueError("Unselected prompt editor")
+            active = self.restricted("get " + chat["prompt_selection"]).require_success().value
+            names = self._prompt_names(alias)
+            system = self.restricted("get #P:system:development")
+            if not system.is_failure():
+                names.insert(0, "system.development")
+            return success({"names": names, "active": next((name for name in names
+                            if self._prompt_ref(alias, name) == active), "")})
+        if operation == "status":
+            return success(self._status(alias))
+        if operation == "context":
+            state = self._status(alias)
+            metrics = self.metrics.get(alias)
+            profile = self.model_profile(alias) if callable(self.model_profile) else {}
+            if metrics is not None and profile and any(
+                    metrics.get(key) != profile.get(key) for key in ("provider", "model", "digest", "max_tokens")):
+                metrics = None
+            if metrics is not None and profile and metrics.get("capacity") != profile["num_ctx"]:
+                metrics = None
+            return success({"measurement": metrics, "stale": state != "complete" or metrics is None,
+                            "model": profile.get("model", self.chats[alias].get("model")),
+                            "capacity": profile.get("num_ctx", self.chats[alias].get("capacity"))})
+        return self.restricted("get " + self.chats[alias]["history"])
+
+    def _submit_cs(self, alias, value, *, chat_only=False):
+        if type(value) is not str or not value.strip() or len(value.encode("utf-8")) > 16384:
+            raise ValueError("Invalid CS input")
+        line = value.strip()
+        raw = line == "run" or line.startswith(("run ", "run\t"))
+        if alias is not None and (chat_only or not raw):
+            if not self.runtime_chats and self._status(alias) == "pending":
+                raise ValueError("Chat turn pending")
+            if self.runtime_chats:
+                return self.execute("q.send " + json.dumps({"chat": alias, "prompt": value},
+                                                           ensure_ascii=True)).require_success()
+            chat = self.chats[alias]
+            if any(c in line for c in "\r\n") or line.startswith(("#", "$")):
+                self.execute("set " + chat["input"] + " " + json.dumps(value, ensure_ascii=True)).require_success()
+                line = chat["input"]
+            line = "q " + chat.get("role_name", chat["label"].lower()) + " " + line
+        return self.execute(line).require_success()
+
+    def write(self, address, value):
+        alias, operation = self._select(address, "#REST:panel:", (
+            "execute", "send", "routine_save", "routine_delete", "prompt_save", "prompt_delete", "prompt_bind", "model_select",
+            "tool_save", "tool_delete", "mcp_save", "mcp_delete", "mcp_discover"))
+        if operation == "execute":
+            if self.binding.declared_endpoint().get("visibility") not in ("local", "lan"):
+                raise ValueError("CS requires trusted local/LAN ingress")
+            self._cs_response = None
+            if type(value) is dict:
+                # Explicit human Run action, not provider output or a BOT grant.
+                if (set(value) != {"command"} or type(value["command"]) is not str
+                        or not value["command"].strip() or len(value["command"].encode("utf-8")) > 16384
+                        or any(c in value["command"] for c in ("\r", "\n", "\x00"))):
+                    raise ValueError("Invalid human CS input")
+                result = self.execute(value["command"].strip()).require_success()
+            else:
+                result = self._submit_cs(alias, value)
+            self._cs_response = ("?" + address[1:], result.cso())
+            return success()
+        if operation == "routine_save":
+            return self._routine_write(value)
+        if operation == "routine_delete":
+            return self._routine_delete(value)
+        if operation.startswith(("tool_", "mcp_")):
+            mode, verb = operation.split("_", 1)
+            return self._definition_write(alias, mode, verb, value)
+        if operation == "model_select":
+            if not callable(self.model_select) or (not self.runtime_chats and self._status(alias) == "pending"):
+                raise ValueError("Unselected model selector or chat busy")
+            result = self.model_select(alias, value)
+            result.require_success()
+            if not self.runtime_chats:
+                self.jobs.pop(alias, None)
+            self.metrics.pop(alias, None)
+            return success()
+        if operation != "send":
+            if not self.runtime_chats and self._status(alias) == "pending":
+                raise ValueError("Chat turn pending")
+            chat = self.chats[alias]
+            if not chat.get("prompt_scope"):
+                raise ValueError("Unselected prompt editor")
+            if operation == "prompt_bind":
+                ref = "" if value == "" else self._prompt_ref(alias, value)
+                if ref:
+                    self.restricted("get " + ref).require_success()
+                return self.execute("set " + chat["prompt_selection"] + " " + json.dumps(ref))
+            if operation == "prompt_save":
+                if (type(value) is not dict or set(value) != {"name", "text"}
+                        or type(value["text"]) is not str or not value["text"].strip()
+                        or len(value["text"].encode("utf-8")) > 32768):
+                    raise ValueError("Invalid prompt text")
+                ref = self._prompt_ref(alias, value["name"], mutable=True)
+                return self.execute("set " + ref + " " + json.dumps(value["text"], ensure_ascii=True))
+            ref = self._prompt_ref(alias, value, mutable=True)
+            if self.restricted("get " + chat["prompt_selection"]).require_success().value == ref:
+                raise ValueError("Unbind active prompt before deleting")
+            return self.execute("delete " + ref)
+        pending = self._submit_cs(alias, value, chat_only=True)
+        if not isinstance(pending, PendingOutcome):
+            raise ValueError("Selected Q command did not admit a deferred turn")
+        self.jobs[alias] = pending
+        return success()
